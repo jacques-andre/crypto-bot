@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"compress/gzip"
 	"cryptobot/models"
+	"cryptobot/utils"
 	"errors"
 	"fmt"
 	"io"
@@ -96,8 +97,8 @@ func (s *Service) DoRequestBuf(req *http.Request) ([]byte, error) {
 	return buffer.Bytes(), nil
 }
 
-func (s *Service) GetCandleData() ([]models.Candle, error) {
-	var candles []models.Candle
+func (s *Service) GetCandleData() ([]*models.Candle, error) {
+	var candles []*models.Candle
 	kuCoinURL := "https://api.kucoin.com/api/v1/market/candles"
 
 	requestOptions := &RequestOptions{
@@ -117,8 +118,17 @@ func (s *Service) GetCandleData() ([]models.Candle, error) {
 	}
 
 	candleArray := jsonValue.GetArray("data")
-	for i, k := range candleArray {
-		fmt.Printf("i:%d,k:%s \n", i, k)
+	for _, k := range candleArray {
+		time := k.GetStringBytes("0")
+		open := k.GetStringBytes("1")
+		close := k.GetStringBytes("2")
+		candle := &models.Candle{
+			StartTime:  utils.ByteArrayToInt(time),
+			OpenPrice:  utils.ByteArrayToFloat64(open),
+			ClosePrice: utils.ByteArrayToFloat64(close),
+		}
+
+		candles = append(candles, candle)
 	}
 	return candles, nil
 }
