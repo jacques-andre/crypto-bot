@@ -1,7 +1,12 @@
 package main
 
-import "fmt"
+import (
+	"cryptobot/internal"
+	"net/http"
+)
 
 func main() {
-	fmt.Printf("helloo world")
+	client := http.DefaultClient
+	service := internal.NewService(client)
+	service.GetCandleData()
 }
