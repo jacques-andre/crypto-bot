@@ -8,14 +8,18 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
+	"net/url"
 	"time"
 
+	"github.com/gorilla/websocket"
 	"github.com/valyala/fastjson"
 )
 
 type Service struct {
-	HttpClient *http.Client
+	HttpClient    *http.Client
+	WebsocketConn *websocket.Conn
 }
 
 type RequestOptions struct {
@@ -97,12 +101,65 @@ func (s *Service) DoRequestBuf(req *http.Request) ([]byte, error) {
 	return buffer.Bytes(), nil
 }
 
+func (s *Service) CreateWebSocketConnection(endpoint string) (*websocket.Conn, error) {
+	u, err := url.Parse(endpoint)
+	if err != nil {
+		return nil, err
+	}
+
+	conn, _, err := websocket.DefaultDialer.Dial(u.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+	s.WebsocketConn = conn
+	return nil, nil
+}
+
+func (s *Service) SubscribeToKucoinStream(topic string) {
+	subscriptionMessage := map[string]interface{}{
+		"id":      31932198329831,
+		"type":    "message",
+		"topic":   topic,
+		"private": false,
+	}
+
+	if err := s.WebsocketConn.WriteJSON(subscriptionMessage); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
+	for {
+		_, message, err := s.WebsocketConn.ReadMessage()
+		if err != nil {
+			log.Fatal(err)
+			return
+		}
+		jsonValue, err := fastjson.ParseBytes(message)
+		if err != nil {
+			fmt.Printf("unable to convert to fastjson \n")
+		}
+		candleArray := jsonValue.GetArray("data")
+		for _, k := range candleArray {
+			time := k.GetStringBytes("0")
+			open := k.GetStringBytes("1")
+			close := k.GetStringBytes("2")
+			candle := &models.Candle{
+				StartTime:  utils.ByteArrayToInt(time),
+				OpenPrice:  utils.ByteArrayToFloat64(open),
+				ClosePrice: utils.ByteArrayToFloat64(close),
+			}
+			ch <- *candle
+		}
+	}
+}
+
 func (s *Service) GetCandleData() ([]*models.Candle, error) {
 	var candles []*models.Candle
 	kuCoinURL := "https://api.kucoin.com/api/v1/market/candles"
 
 	requestOptions := &RequestOptions{
-		Params: map[string]string{"symbol": "BTC-USDT", "type": "5min"},
+		Params: map[string]string{"symbol": "BTC-USDT", "type": "1min"},
 	}
 	req := ParseRequest(kuCoinURL, requestOptions)
 	v, err := s.DoRequestBuf(req)
