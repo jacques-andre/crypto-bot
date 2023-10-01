@@ -6,7 +6,6 @@ import (
 	"cryptobot/models"
 	"fmt"
 	"net/http"
-	"sync"
 	"time"
 )
 
@@ -35,16 +34,15 @@ func main() {
 	client := http.DefaultClient
 	service := internal.NewService(client)
 
-	var wg sync.WaitGroup
-	wg.Add(1)
-	go func() {
-		// Create a WebSocket connection to KuCoin
-		service.CreateWebSocketConnection("wss://ws-api-spot.kucoin.com/?token=2neAiuYvAU61ZDXANAGAsiL4-iAExhsBXZxftpOeh_55i3Ysy2q2LEsEWU64mdzUOPusi34M_wGoSf7iNyEWJ2xy0AbDvLOIwShLb7wtVPhKle_68V_7iNiYB9J6i9GjsxUuhPw3BlrzazF6ghq4LxId3JR7l4Glmckaztem-B8=.lX-Fnr9pcY43FTgcLa7ZbA==")
-		service.SubscribeToKucoinStream("/market/candles:BTC-USDT_1hour")
-		wg.Done()
-	}()
-	wg.Wait()
+	// Create a WebSocket connection to KuCoin
+	conn, err := service.CreateWebSocketConnection("wss://ws-api-spot.kucoin.com?token=2neAiuYvAU61ZDXANAGAsiL4-iAExhsBXZxftpOeh_55i3Ysy2q2LEsEWU64mdzUOPusi34M_wGoSf7iNyEWJ-xLehpvHKZlcd7LtepFFNj32lNwHT55FdiYB9J6i9GjsxUuhPw3BlrzazF6ghq4LzQIp2uteSfGPZnsA1hvpFo=.TWuMBtCk5KVhfwEwX52tWw==")
+	if err != nil {
+		fmt.Printf("unable to create socket connection")
+	}
+	service.WebsocketConn = conn
+	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_1min")
 	candleChannel := make(chan models.Candle)
+
 	go service.HandleWebSocketMessages(candleChannel)
 	for v := range candleChannel {
 		fmt.Printf("v:%+v \n", v)

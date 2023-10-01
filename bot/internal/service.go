@@ -111,14 +111,13 @@ func (s *Service) CreateWebSocketConnection(endpoint string) (*websocket.Conn, e
 	if err != nil {
 		return nil, err
 	}
-	s.WebsocketConn = conn
-	return nil, nil
+	return conn, nil
 }
 
 func (s *Service) SubscribeToKucoinStream(topic string) {
 	subscriptionMessage := map[string]interface{}{
-		"id":      31932198329831,
-		"type":    "message",
+		"id":      948204928303278231,
+		"type":    "subscribe",
 		"topic":   topic,
 		"private": false,
 	}
@@ -135,21 +134,31 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 			log.Fatal(err)
 			return
 		}
+		fmt.Printf("message: %s \n", message)
 		jsonValue, err := fastjson.ParseBytes(message)
+		var dataValue *fastjson.Object
+		var candles []*fastjson.Value
+
+		dataValue = jsonValue.GetObject("data")
+
+		if dataValue != nil && dataValue.Get("candles") != nil {
+			candles, _ = dataValue.Get("candles").Array()
+			fmt.Printf("candles: %s \n", candles)
+		}
 		if err != nil {
 			fmt.Printf("unable to convert to fastjson \n")
 		}
-		candleArray := jsonValue.GetArray("data")
-		for _, k := range candleArray {
+		for _, k := range candles {
 			time := k.GetStringBytes("0")
 			open := k.GetStringBytes("1")
 			close := k.GetStringBytes("2")
-			candle := &models.Candle{
+			candle := models.Candle{
 				StartTime:  utils.ByteArrayToInt(time),
 				OpenPrice:  utils.ByteArrayToFloat64(open),
 				ClosePrice: utils.ByteArrayToFloat64(close),
 			}
-			ch <- *candle
+			fmt.Printf("got candle \t %+v \n", candle)
+			ch <- candle
 		}
 	}
 }
