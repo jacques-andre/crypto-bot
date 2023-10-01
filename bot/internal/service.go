@@ -137,27 +137,28 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 		fmt.Printf("message: %s \n", message)
 		jsonValue, err := fastjson.ParseBytes(message)
 		var dataValue *fastjson.Object
-		var candles []*fastjson.Value
+		var candles [][]*fastjson.Value
 
 		dataValue = jsonValue.GetObject("data")
 
 		if dataValue != nil && dataValue.Get("candles") != nil {
-			candles, _ = dataValue.Get("candles").Array()
+			candlesMsg, _ := dataValue.Get("candles").Array()
+			candles = append(candles, candlesMsg)
 			fmt.Printf("candles: %s \n", candles)
 		}
 		if err != nil {
 			fmt.Printf("unable to convert to fastjson \n")
 		}
 		for _, k := range candles {
-			time := k.GetStringBytes("0")
-			open := k.GetStringBytes("1")
-			close := k.GetStringBytes("2")
+			fmt.Printf("k: %s \n", k)
+			time := k[0]
+			open := k[1]
+			close := k[2]
 			candle := models.Candle{
-				StartTime:  utils.ByteArrayToInt(time),
-				OpenPrice:  utils.ByteArrayToFloat64(open),
-				ClosePrice: utils.ByteArrayToFloat64(close),
+				StartTime:  utils.ByteArrayToInt(time.GetStringBytes()),
+				OpenPrice:  utils.ByteArrayToFloat64(open.GetStringBytes()),
+				ClosePrice: utils.ByteArrayToFloat64(close.GetStringBytes()),
 			}
-			fmt.Printf("got candle \t %+v \n", candle)
 			ch <- candle
 		}
 	}
