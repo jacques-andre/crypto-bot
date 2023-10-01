@@ -134,7 +134,6 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 			log.Fatal(err)
 			return
 		}
-		fmt.Printf("message: %s \n", message)
 		jsonValue, err := fastjson.ParseBytes(message)
 		var dataValue *fastjson.Object
 		var candles [][]*fastjson.Value
@@ -144,58 +143,20 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 		if dataValue != nil && dataValue.Get("candles") != nil {
 			candlesMsg, _ := dataValue.Get("candles").Array()
 			candles = append(candles, candlesMsg)
-			fmt.Printf("candles: %s \n", candles)
 		}
 		if err != nil {
 			fmt.Printf("unable to convert to fastjson \n")
 		}
 		for _, k := range candles {
-			fmt.Printf("k: %s \n", k)
-			time := k[0]
+			time := dataValue.Get("time")
 			open := k[1]
 			close := k[2]
 			candle := models.Candle{
-				StartTime:  utils.ByteArrayToInt(time.GetStringBytes()),
+				StartTime:  time.GetInt(),
 				OpenPrice:  utils.ByteArrayToFloat64(open.GetStringBytes()),
 				ClosePrice: utils.ByteArrayToFloat64(close.GetStringBytes()),
 			}
 			ch <- candle
 		}
 	}
-}
-
-func (s *Service) GetCandleData() ([]*models.Candle, error) {
-	var candles []*models.Candle
-	kuCoinURL := "https://api.kucoin.com/api/v1/market/candles"
-
-	requestOptions := &RequestOptions{
-		Params: map[string]string{"symbol": "BTC-USDT", "type": "1min"},
-	}
-	req := ParseRequest(kuCoinURL, requestOptions)
-	v, err := s.DoRequestBuf(req)
-	if err != nil {
-		fmt.Printf("unable to do request %s \n", err)
-		return nil, err
-	}
-
-	jsonValue, err := fastjson.ParseBytes(v)
-	if err != nil {
-		fmt.Printf("unable to convert to fastjson \n")
-		return nil, err
-	}
-
-	candleArray := jsonValue.GetArray("data")
-	for _, k := range candleArray {
-		time := k.GetStringBytes("0")
-		open := k.GetStringBytes("1")
-		close := k.GetStringBytes("2")
-		candle := &models.Candle{
-			StartTime:  utils.ByteArrayToInt(time),
-			OpenPrice:  utils.ByteArrayToFloat64(open),
-			ClosePrice: utils.ByteArrayToFloat64(close),
-		}
-
-		candles = append(candles, candle)
-	}
-	return candles, nil
 }

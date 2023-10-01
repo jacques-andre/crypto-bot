@@ -9,24 +9,12 @@ import (
 	"time"
 )
 
-func old() {
-	client := http.DefaultClient
-	service := internal.NewService(client)
-	candles, _ := service.GetCandleData()
-
-	for i, k := range candles {
-		fmt.Printf("got this candle (%d) %+v \n", i, k)
-	}
-
-	period := 14
-	rsiValues := technical.CalculateRSI(candles, period)
-
+func printRSISlice(rsiValues []*models.RsiValues) {
 	fmt.Println("RSI Values:")
-	for i, rsi := range rsiValues {
-		fmt.Printf("Time: %s, RSI: %.2f\n", time.Unix(rsi.Time, 0).Format("2006-01-02 15:04:05"), rsi.RSI)
-		if i == 5 {
-			break
-		}
+	for _, rsi := range rsiValues {
+		timeObj := time.Unix(rsi.Time, 0)
+		prettyTimeString := timeObj.Format("Monday, January 02, 2006 15:04:05 MST")
+		fmt.Printf("(%s) rsi: %+v \n", prettyTimeString, rsi)
 	}
 }
 
@@ -40,11 +28,22 @@ func main() {
 		fmt.Printf("unable to create socket connection")
 	}
 	service.WebsocketConn = conn
-	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_1min")
+	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_5min")
 	candleChannel := make(chan models.Candle)
 
 	go service.HandleWebSocketMessages(candleChannel)
+
+	var candles []*models.Candle
 	for v := range candleChannel {
-		fmt.Printf("v:%+v \n", v)
+		candles = append(candles, &v)
+		if len(candles) == 100 {
+			fmt.Printf("calculating rsi...\t")
+			printRSISlice(technical.CalculateRSI(candles, 14))
+			fmt.Print("done \n")
+			candles = nil
+		}
+		timeObj := time.Unix(int64(v.StartTime), 0)
+		prettyTimeString := timeObj.Format("Monday, January 02, 2006 15:04:05 MST")
+		fmt.Printf("(%s) v:%+v \n", prettyTimeString, v)
 	}
 }
