@@ -15,6 +15,12 @@ func printRSISlice(rsiValues []models.RsiValues) {
 	}
 }
 
+func printMap(mapValues map[int]models.Candle) {
+	for k, v := range mapValues {
+		fmt.Printf("map key: %d, map value: %+v \n", k, v)
+	}
+}
+
 func main() {
 	client := http.DefaultClient
 	service := internal.NewService(client)
@@ -29,20 +35,26 @@ func main() {
 	}
 	service.WebsocketConn = conn
 	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_3min")
-	candleChannel := make(chan models.Candle)
 
+	// make a channel go routine to write
+	candleChannel := make(chan models.Candle)
 	go service.HandleWebSocketMessages(candleChannel)
 
 	candleMap := make(map[int]models.Candle)
 	pingIndex := 0
+
+	// read on channel
 	for v := range candleChannel {
 		pingIndex++
 		candleMap[v.StartTime] = v
+
+		// ping web server (keep alive)
 		if pingIndex == 5 {
 			fmt.Printf("sending ping... \n")
 			service.PingStream()
 			pingIndex = 0
 		}
+		// calculate RSI
 		if len(candleMap) == 16 {
 			fmt.Printf("calculating rsi...\t")
 			var candles []*models.Candle
@@ -55,5 +67,6 @@ func main() {
 		}
 		fmt.Printf("v:%+v \n", v)
 		fmt.Printf("candle map len: %d \n", len(candleMap))
+		printMap(candleMap)
 	}
 }
