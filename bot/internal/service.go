@@ -127,6 +127,16 @@ func (s *Service) SubscribeToKucoinStream(topic string) {
 	}
 }
 
+func (s *Service) PingStream() {
+	message := map[string]interface{}{
+		"id":   948204928303278231,
+		"type": "ping",
+	}
+	if err := s.WebsocketConn.WriteJSON(message); err != nil {
+		log.Fatal(err)
+	}
+}
+
 func (s *Service) GetToken() (string, error) {
 	value, err := s.PostData("https://api.kucoin.com/api/v1/bullet-public", nil, nil)
 	if err != nil {
@@ -144,6 +154,7 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 			log.Fatal(err)
 			return
 		}
+		fmt.Printf("msg: %s \n", message)
 		jsonValue, err := fastjson.ParseBytes(message)
 		var dataValue *fastjson.Object
 		var candles [][]*fastjson.Value
@@ -158,11 +169,11 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 			fmt.Printf("unable to convert to fastjson \n")
 		}
 		for _, k := range candles {
-			time := dataValue.Get("time")
+			time := k[0]
 			open := k[1]
 			close := k[2]
 			candle := models.Candle{
-				StartTime:  time.GetInt(),
+				StartTime:  utils.ByteArrayToInt(time.GetStringBytes()),
 				OpenPrice:  utils.ByteArrayToFloat64(open.GetStringBytes()),
 				ClosePrice: utils.ByteArrayToFloat64(close.GetStringBytes()),
 			}

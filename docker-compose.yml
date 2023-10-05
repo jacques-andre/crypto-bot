@@ -1,0 +1,8 @@
+version: '3.3'
+
+services:
+  crypto-bot:
+    container_name: crypto-bot
+    build:
+      context: ./bot
+    image: crypto-bot:latest

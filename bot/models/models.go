@@ -7,6 +7,6 @@ type Candle struct {
 }
 
 type RsiValues struct {
-	Time int64
+	Time int
 	RSI  float64
 }

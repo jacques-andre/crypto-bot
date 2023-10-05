@@ -6,15 +6,12 @@ import (
 	"cryptobot/models"
 	"fmt"
 	"net/http"
-	"time"
 )
 
-func printRSISlice(rsiValues []*models.RsiValues) {
+func printRSISlice(rsiValues []models.RsiValues) {
 	fmt.Println("RSI Values:")
 	for _, rsi := range rsiValues {
-		timeObj := time.Unix(rsi.Time, 0)
-		prettyTimeString := timeObj.Format("Monday, January 02, 2006 15:04:05 MST")
-		fmt.Printf("(%s) rsi: %+v \n", prettyTimeString, rsi)
+		fmt.Printf("(%d) rsi: %+v value:%f \n", rsi.Time, rsi, rsi.RSI)
 	}
 }
 
@@ -31,17 +28,26 @@ func main() {
 		fmt.Printf("unable to create socket connection")
 	}
 	service.WebsocketConn = conn
-	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_5min")
+	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_3min")
 	candleChannel := make(chan models.Candle)
 
 	go service.HandleWebSocketMessages(candleChannel)
 
 	var candles []*models.Candle
+	var currentCandle *models.Candle
+
 	for v := range candleChannel {
-		candles = append(candles, &v)
-		if len(candles) == 100 {
+		if currentCandle != nil && v.StartTime != currentCandle.StartTime {
+			candles = append(candles, currentCandle)
+		}
+		currentCandle = &v
+
+		fmt.Printf("sending ping... \n")
+		service.PingStream()
+		if len(candles) == 3 {
 			fmt.Printf("calculating rsi...\t")
-			printRSISlice(technical.CalculateRSI(candles, 14))
+			rsiCalculations := technical.CalculateRSI(candles, 14)
+			printRSISlice(rsiCalculations)
 			fmt.Print("done \n")
 			candles = nil
 		}

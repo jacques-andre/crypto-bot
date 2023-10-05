@@ -1,45 +1,59 @@
 package technical
 
-import "cryptobot/models"
+import (
+	"cryptobot/models"
+	"math"
+)
 
-func CalculateRSI(candles []*models.Candle, period int) []*models.RsiValues {
-	if len(candles) <= period {
+func CalculateRSI(candles []*models.Candle, period int) []models.RsiValues {
+	if len(candles) < period {
 		return nil
 	}
 
-	var gains []float64
-	var losses []float64
-	var rsiValues []*models.RsiValues
+	rsiValues := make([]models.RsiValues, len(candles)-period+1)
 
-	for i := 1; i < len(candles); i++ {
-		priceDiff := candles[i].ClosePrice - candles[i-1].ClosePrice
-		if priceDiff > 0 {
-			gains = append(gains, priceDiff)
-			losses = append(losses, 0)
+	// Calculate average gain and average loss for the initial period
+	var avgGain, avgLoss float64
+	for i := 1; i <= period; i++ {
+		change := candles[i].ClosePrice - candles[i-1].ClosePrice
+		if change > 0 {
+			avgGain += change
 		} else {
-			gains = append(gains, 0)
-			losses = append(losses, -priceDiff)
+			avgLoss += math.Abs(change)
+		}
+	}
+	avgGain /= float64(period)
+
+	// Check if avgLoss is zero to avoid division by zero
+	if avgLoss == 0 {
+		rsiValues[0] = models.RsiValues{
+			Time: candles[period].StartTime,
+			RSI:  100,
+		}
+	} else {
+		avgLoss /= float64(period)
+	}
+
+	// Calculate RSI values for the rest of the data
+	for i := period; i < len(candles); i++ {
+		change := candles[i].ClosePrice - candles[i-1].ClosePrice
+		if change > 0 {
+			avgGain = (avgGain*(float64(period)-1) + change) / float64(period)
+			avgLoss = avgLoss * (float64(period) - 1) / float64(period)
+		} else {
+			avgGain = avgGain * (float64(period) - 1) / float64(period)
+			avgLoss = (avgLoss*(float64(period)-1) + math.Abs(change)) / float64(period)
 		}
 
-		if i >= period {
-			avgGain := SimpleMovingAverage(gains[i-period : i])
-			avgLoss := SimpleMovingAverage(losses[i-period : i])
-			rs := avgGain / avgLoss
-			rsi := 100 - (100 / (1 + rs))
-			rsiValues = append(rsiValues, &models.RsiValues{
-				Time: int64(candles[i].StartTime),
-				RSI:  rsi,
-			})
+		// Calculate Relative Strength (RS) and RSI
+		rs := avgGain / avgLoss
+		rsi := 100 - (100 / (1 + rs))
+
+		rsiValues[i-period+1] = models.RsiValues{
+			Time: candles[i].StartTime,
+			RSI:  rsi,
 		}
 	}
 
 	return rsiValues
-}
-
-func SimpleMovingAverage(data []float64) float64 {
-	sum := 0.0
-	for _, value := range data {
-		sum += value
-	}
-	return sum / float64(len(data))
 }
