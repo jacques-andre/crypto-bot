@@ -1,59 +1,39 @@
 package technical
 
-import (
-	"cryptobot/models"
-	"math"
-)
+import "cryptobot/models"
 
-func CalculateRSI(candles []*models.Candle, period int) []models.RsiValues {
-	if len(candles) < period {
-		return nil
+func CalculateRSI(candles []*models.Candle, period int) float64 {
+	if len(candles) < period+1 {
+		// Not enough data to calculate RSI
+		return 0.0
 	}
 
-	rsiValues := make([]models.RsiValues, len(candles)-period+1)
+	var gains, losses float64
 
-	// Calculate average gain and average loss for the initial period
-	var avgGain, avgLoss float64
+	// Calculate the daily price changes and separate into gains and losses
 	for i := 1; i <= period; i++ {
-		change := candles[i].ClosePrice - candles[i-1].ClosePrice
-		if change > 0 {
-			avgGain += change
+		priceChange := candles[i].ClosePrice - candles[i-1].ClosePrice
+		if priceChange >= 0 {
+			gains += priceChange
 		} else {
-			avgLoss += math.Abs(change)
-		}
-	}
-	avgGain /= float64(period)
-
-	// Check if avgLoss is zero to avoid division by zero
-	if avgLoss == 0 {
-		rsiValues[0] = models.RsiValues{
-			Time: candles[period].StartTime,
-			RSI:  100,
-		}
-	} else {
-		avgLoss /= float64(period)
-	}
-
-	// Calculate RSI values for the rest of the data
-	for i := period; i < len(candles); i++ {
-		change := candles[i].ClosePrice - candles[i-1].ClosePrice
-		if change > 0 {
-			avgGain = (avgGain*(float64(period)-1) + change) / float64(period)
-			avgLoss = avgLoss * (float64(period) - 1) / float64(period)
-		} else {
-			avgGain = avgGain * (float64(period) - 1) / float64(period)
-			avgLoss = (avgLoss*(float64(period)-1) + math.Abs(change)) / float64(period)
-		}
-
-		// Calculate Relative Strength (RS) and RSI
-		rs := avgGain / avgLoss
-		rsi := 100 - (100 / (1 + rs))
-
-		rsiValues[i-period+1] = models.RsiValues{
-			Time: candles[i].StartTime,
-			RSI:  rsi,
+			losses += -priceChange // Take the absolute value for losses
 		}
 	}
 
-	return rsiValues
+	// Calculate the average gain and average loss
+	averageGain := gains / float64(period)
+	averageLoss := losses / float64(period)
+
+	if averageLoss == 0 {
+		// Avoid division by zero
+		return 100.0
+	}
+
+	// Calculate the relative strength (RS)
+	rs := averageGain / averageLoss
+
+	// Calculate the RSI
+	rsi := 100 - (100 / (1 + rs))
+
+	return rsi
 }

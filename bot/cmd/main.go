@@ -62,7 +62,7 @@ func main() {
 				candles = append(candles, &c)
 			}
 			rsiCalculations := technical.CalculateRSI(candles, 14)
-			printRSISlice(rsiCalculations)
+			fmt.Printf("rsi value %v \n", rsiCalculations)
 			fmt.Print("done \n")
 		}
 		fmt.Printf("v:%+v \n", v)
