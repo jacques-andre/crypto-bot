@@ -127,6 +127,15 @@ func (s *Service) SubscribeToKucoinStream(topic string) {
 	}
 }
 
+func (s *Service) GetToken() (string, error) {
+	value, err := s.PostData("https://api.kucoin.com/api/v1/bullet-public", nil, nil)
+	if err != nil {
+		fmt.Printf("unable to make token request %s \n", err)
+	}
+	fmt.Printf("value: %s \n", value)
+	return "", nil
+}
+
 func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 	for {
 		_, message, err := s.WebsocketConn.ReadMessage()
@@ -159,4 +168,55 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 			ch <- candle
 		}
 	}
+}
+
+func (s *Service) PostData(postURL string, respoRequestOptions *RequestOptions, body *fastjson.Value) (*fastjson.Value, error) {
+	var payloadBytes []byte
+
+	req, reqError := http.NewRequest("POST", postURL, nil)
+	if body != nil {
+		payloadBytes = body.MarshalTo(nil)
+		req, reqError = http.NewRequest("POST", postURL, bytes.NewBuffer(payloadBytes))
+	}
+	if reqError != nil {
+		fmt.Println("Error creating request: \n", reqError)
+		return nil, reqError
+	}
+	if respoRequestOptions != nil && respoRequestOptions.Headers != nil {
+		// Set custom headers
+		for key, value := range respoRequestOptions.Headers {
+			req.Header.Set(key, value)
+		}
+	}
+	// Add query parameters (optional)
+	query := req.URL.Query()
+	if respoRequestOptions != nil && respoRequestOptions.Params != nil {
+		for key, value := range respoRequestOptions.Params {
+			query.Add(key, value)
+		}
+	}
+	req.URL.RawQuery = query.Encode()
+
+	// Perform the HTTP POST request
+	resp, err := s.HttpClient.Do(req)
+	if err != nil {
+		fmt.Println("Error making request:", err)
+		return nil, err
+	}
+	defer resp.Body.Close()
+	responseBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		fmt.Printf("unable to read body \n %s", err)
+		return nil, err
+	}
+	if resp.StatusCode != 200 {
+		return nil, errors.New(resp.Status)
+	}
+	// parse json
+	v, err := fastjson.ParseBytes(responseBody)
+	if err != nil {
+		fmt.Printf("cannot parse %s\n", string(responseBody))
+		return nil, err
+	}
+	return v, nil
 }
