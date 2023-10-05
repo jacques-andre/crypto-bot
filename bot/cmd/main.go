@@ -22,10 +22,11 @@ func main() {
 	client := http.DefaultClient
 	service := internal.NewService(client)
 
-	service.GetToken()
-
-	// Create a WebSocket connection to KuCoin
-	conn, err := service.CreateWebSocketConnection("wss://ws-api-spot.kucoin.com?token=2neAiuYvAU61ZDXANAGAsiL4-iAExhsBXZxftpOeh_55i3Ysy2q2LEsEWU64mdzUOPusi34M_wGoSf7iNyEWJ5RmPZVA3oxucd7LtepFFNiefRZGQsezyNiYB9J6i9GjsxUuhPw3BlrzazF6ghq4L0BcWm3o_42AWEqIzLHSD2Q=.zvqGZFxvcD2Fc-7dTm44AQ==")
+	token, err := service.GetToken()
+	if err != nil {
+		fmt.Printf("unable to get token %s \n", err)
+	}
+	conn, err := service.CreateWebSocketConnection(fmt.Sprintf("wss://ws-api-spot.kucoin.com?token=%s", token))
 	if err != nil {
 		fmt.Printf("unable to create socket connection")
 	}

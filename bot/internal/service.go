@@ -132,8 +132,9 @@ func (s *Service) GetToken() (string, error) {
 	if err != nil {
 		fmt.Printf("unable to make token request %s \n", err)
 	}
-	fmt.Printf("value: %s \n", value)
-	return "", nil
+	tokenObj := value.GetObject("data")
+	tokenValue := tokenObj.Get("token").GetStringBytes()
+	return string(tokenValue), nil
 }
 
 func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
