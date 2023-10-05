@@ -33,24 +33,27 @@ func main() {
 
 	go service.HandleWebSocketMessages(candleChannel)
 
-	var candles []*models.Candle
-	var currentCandle *models.Candle
-
+	candleMap := make(map[int]models.Candle)
+	pingIndex := 0
 	for v := range candleChannel {
-		if currentCandle != nil && v.StartTime != currentCandle.StartTime {
-			candles = append(candles, currentCandle)
+		pingIndex++
+		candleMap[v.StartTime] = v
+		if pingIndex == 5 {
+			fmt.Printf("sending ping... \n")
+			service.PingStream()
+			pingIndex = 0
 		}
-		currentCandle = &v
-
-		fmt.Printf("sending ping... \n")
-		service.PingStream()
-		if len(candles) == 3 {
+		if len(candleMap) == 16 {
 			fmt.Printf("calculating rsi...\t")
+			var candles []*models.Candle
+			for _, c := range candleMap {
+				candles = append(candles, &c)
+			}
 			rsiCalculations := technical.CalculateRSI(candles, 14)
 			printRSISlice(rsiCalculations)
 			fmt.Print("done \n")
-			candles = nil
 		}
 		fmt.Printf("v:%+v \n", v)
+		fmt.Printf("candle map len: %d \n", len(candleMap))
 	}
 }
