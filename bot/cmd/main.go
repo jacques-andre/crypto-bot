@@ -55,18 +55,15 @@ func main() {
 			pingIndex = 0
 		}
 		// calculate RSI
-		if len(candleMap) >= 16 {
-			fmt.Printf("calculating rsi...\t")
+		if len(candleMap) >= 20 {
+			fmt.Printf("done warming, calculating rsi...\t")
 			var candles []models.Candle
 			for _, c := range candleMap {
 				candles = append(candles, c)
 			}
 			rsiCalculations := technical.CalculateRSI(candles, 14)
-			fmt.Printf("rsi value %v \n", rsiCalculations)
-			fmt.Print("done \n")
+			fmt.Printf("rsi LAST value: %v \n", rsiCalculations[len(rsiCalculations)-1])
 		}
-		fmt.Printf("v:%+v \n", v)
-		fmt.Printf("candle map len: %d \n", len(candleMap))
-		printMap(candleMap)
+		fmt.Printf("candle map len %d \n", len(candleMap))
 	}
 }
