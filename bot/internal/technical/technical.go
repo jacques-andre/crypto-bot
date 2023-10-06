@@ -1,39 +1,25 @@
 package technical
 
-import "cryptobot/models"
+import (
+	"cryptobot/models"
+	"fmt"
+	"sort"
+
+	"github.com/cinar/indicator"
+)
 
 func CalculateRSI(candles []*models.Candle, period int) float64 {
-	if len(candles) < period+1 {
-		// Not enough data to calculate RSI
-		return 0.0
+	sort.Slice(candles, func(i, j int) bool {
+		return candles[i].StartTime > candles[j].StartTime
+	})
+	var closePrices []float64
+	fmt.Printf("itterating through candles... \n")
+	for i, v := range candles {
+		fmt.Printf("%d %+v", i, v)
+		closePrices = append(closePrices, v.ClosePrice)
 	}
-
-	var gains, losses float64
-
-	// Calculate the daily price changes and separate into gains and losses
-	for i := 1; i <= period; i++ {
-		priceChange := candles[i].ClosePrice - candles[i-1].ClosePrice
-		if priceChange >= 0 {
-			gains += priceChange
-		} else {
-			losses += -priceChange // Take the absolute value for losses
-		}
-	}
-
-	// Calculate the average gain and average loss
-	averageGain := gains / float64(period)
-	averageLoss := losses / float64(period)
-
-	if averageLoss == 0 {
-		// Avoid division by zero
-		return 100.0
-	}
-
-	// Calculate the relative strength (RS)
-	rs := averageGain / averageLoss
-
-	// Calculate the RSI
-	rsi := 100 - (100 / (1 + rs))
-
-	return rsi
+	rs, rsi := indicator.Rsi(closePrices)
+	fmt.Printf("rs: %+v \n", rs)
+	fmt.Printf("rsi: %+v \n", rsi)
+	return 1.00
 }

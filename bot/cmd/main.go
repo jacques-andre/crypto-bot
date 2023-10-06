@@ -34,7 +34,7 @@ func main() {
 		fmt.Printf("unable to create socket connection")
 	}
 	service.WebsocketConn = conn
-	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_3min")
+	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_1min")
 
 	// make a channel go routine to write
 	candleChannel := make(chan models.Candle)
