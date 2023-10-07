@@ -14,8 +14,7 @@ func CalculateRSI(candles []models.Candle, period int) []float64 {
 	})
 	closePrices := make([]float64, 0)
 	fmt.Printf("itterating through candles... \n")
-	for i, v := range candles {
-		fmt.Printf("%d %+v \n", i, v)
+	for _, v := range candles {
 		closePrices = append(closePrices, v.ClosePrice)
 	}
 	fmt.Printf("close prices: %+v \n", closePrices)
