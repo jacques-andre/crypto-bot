@@ -37,6 +37,7 @@ func main() {
 
 	// read on channel
 	for v := range candleChannel {
+		fmt.Printf("raw candle: %+v", v)
 		pingIndex++
 		candleMap[v.StartTime] = v
 
