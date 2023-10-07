@@ -1,34 +1,27 @@
 package main
 
 import (
+	"cryptobot/config"
 	"cryptobot/internal"
 	"cryptobot/internal/technical"
 	"cryptobot/models"
+	"cryptobot/utils"
 	"fmt"
 	"net/http"
 )
 
-func printRSISlice(rsiValues []models.RsiValues) {
-	fmt.Println("RSI Values:")
-	for _, rsi := range rsiValues {
-		fmt.Printf("(%d) rsi: %+v value:%f \n", rsi.Time, rsi, rsi.RSI)
-	}
-}
-
-func printMap(mapValues map[int]models.Candle) {
-	for k, v := range mapValues {
-		fmt.Printf("map key: %d, map value: %+v \n", k, v)
-	}
-}
-
 func main() {
+	config := config.NewConfig(config.DefaultOptions())
 	client := http.DefaultClient
 	service := internal.NewService(client)
 
+	// get token
 	token, err := service.GetToken()
 	if err != nil {
 		fmt.Printf("unable to get token %s \n", err)
 	}
+
+	// get connection
 	conn, err := service.CreateWebSocketConnection(fmt.Sprintf("wss://ws-api-spot.kucoin.com?token=%s", token))
 	if err != nil {
 		fmt.Printf("unable to create socket connection")
@@ -49,7 +42,7 @@ func main() {
 		candleMap[v.StartTime] = v
 
 		// ping web server (keep alive)
-		if pingIndex == 5 {
+		if pingIndex == config.PingOccurance {
 			fmt.Printf("sending ping... \n")
 			service.PingStream()
 			pingIndex = 0
@@ -57,12 +50,18 @@ func main() {
 		// calculate RSI
 		if len(candleMap) >= 20 {
 			fmt.Printf("done warming, calculating rsi...\t")
-			var candles []models.Candle
-			for _, c := range candleMap {
-				candles = append(candles, c)
+
+			candleSlice := utils.MapValuesToSlice(candleMap)
+			rsiCalculations := technical.CalculateRSI(candleSlice, 14)
+			lastRSIValue := rsiCalculations[len(rsiCalculations)-1]
+
+			fmt.Printf("rsi LAST value: %v \n", lastRSIValue)
+			if lastRSIValue <= config.LowRSI {
+				fmt.Printf("would buy here v: %+v \n", v)
 			}
-			rsiCalculations := technical.CalculateRSI(candles, 14)
-			fmt.Printf("rsi LAST value: %v \n", rsiCalculations[len(rsiCalculations)-1])
+			if lastRSIValue >= config.HighRSI {
+				fmt.Printf("would sell here v: %+v \n", v)
+			}
 		}
 		fmt.Printf("candle map len %d \n", len(candleMap))
 	}

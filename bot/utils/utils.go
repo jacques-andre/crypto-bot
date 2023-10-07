@@ -1,6 +1,9 @@
 package utils
 
-import "strconv"
+import (
+	"cryptobot/models"
+	"strconv"
+)
 
 func ByteArrayToInt(bytes []byte) int {
 	result := 0
@@ -17,4 +20,12 @@ func ByteArrayToFloat64(bytes []byte) float64 {
 		return 0.0
 	}
 	return floatValue
+}
+
+func MapValuesToSlice(map[int]models.Candle) []models.Candle {
+	candles := make([]models.Candle, 0)
+	for _, c := range candles {
+		candles = append(candles, c)
+	}
+	return candles
 }
