@@ -26,7 +26,7 @@ func main() {
 		fmt.Printf("unable to create socket connection")
 	}
 	service.WebsocketConn = conn
-	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_5min")
+	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_1min")
 
 	// make a channel go routine to write
 	candleChannel := make(chan models.Candle)
@@ -34,10 +34,9 @@ func main() {
 
 	candleMap := make(map[int]models.Candle)
 	pingIndex := 0
-
 	// read on channel
 	for v := range candleChannel {
-		fmt.Printf("raw candle: %+v", v)
+		fmt.Printf("raw candle: %+v \n", v)
 		pingIndex++
 		candleMap[v.StartTime] = v
 
@@ -50,7 +49,6 @@ func main() {
 		// calculate RSI
 		if len(candleMap) >= config.WarumupCandleLimit {
 			fmt.Printf("done warming, calculating rsi...\n")
-
 			candleSlice := utils.MapValuesToSlice(candleMap)
 			rsiCalculations := internal.CalculateRSI(candleSlice, config.RSIPeriod)
 
