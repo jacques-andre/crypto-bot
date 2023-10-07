@@ -59,17 +59,14 @@ func main() {
 				lastRSIValue = rsiCalculations[len(rsiCalculations)-1]
 			}
 			fmt.Printf("rsi LAST value: %v \n", lastRSIValue)
-			if !haveBought {
-				if lastRSIValue <= config.LowRSI {
-					fmt.Printf("would buy here v: %+v \n", v)
-				}
+
+			if !haveBought && lastRSIValue <= config.LowRSI {
+				fmt.Printf("would buy here v: %+v \n", v)
 				haveBought = true
 			}
-			if haveBought {
-				if lastRSIValue >= config.HighRSI {
-					fmt.Printf("would sell here v: %+v \n", v)
-					haveBought = false
-				}
+			if haveBought && lastRSIValue >= config.HighRSI {
+				fmt.Printf("would sell here v: %+v \n", v)
+				haveBought = false
 			}
 		}
 		fmt.Printf("candle map len %d \n", len(candleMap))
