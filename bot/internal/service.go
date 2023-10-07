@@ -2,6 +2,7 @@ package internal
 
 import (
 	"bytes"
+	"cryptobot/config"
 	"cryptobot/models"
 	"cryptobot/utils"
 	"errors"
@@ -18,6 +19,7 @@ import (
 type Service struct {
 	HttpClient    *http.Client
 	WebsocketConn *websocket.Conn
+	Config        *config.Config
 }
 
 type RequestOptions struct {
@@ -25,9 +27,10 @@ type RequestOptions struct {
 	Params  map[string]string
 }
 
-func NewService(client *http.Client) *Service {
+func NewService(client *http.Client, config *config.Config) *Service {
 	return &Service{
 		HttpClient: client,
+		Config:     config,
 	}
 }
 
@@ -46,7 +49,7 @@ func (s *Service) CreateWebSocketConnection(endpoint string) (*websocket.Conn, e
 
 func (s *Service) SubscribeToKucoinStream(topic string) {
 	subscriptionMessage := map[string]interface{}{
-		"id":      948204928303278231,
+		"id":      s.Config.ID,
 		"type":    "subscribe",
 		"topic":   topic,
 		"private": false,
@@ -59,7 +62,7 @@ func (s *Service) SubscribeToKucoinStream(topic string) {
 
 func (s *Service) PingStream() {
 	message := map[string]interface{}{
-		"id":   948204928303278231,
+		"id":   s.Config.ID,
 		"type": "ping",
 	}
 	if err := s.WebsocketConn.WriteJSON(message); err != nil {

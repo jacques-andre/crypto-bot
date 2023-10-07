@@ -12,7 +12,7 @@ import (
 func main() {
 	config := config.DefaultOptions()
 	client := http.DefaultClient
-	service := internal.NewService(client)
+	service := internal.NewService(client, config)
 
 	// get token
 	token, err := service.GetToken()

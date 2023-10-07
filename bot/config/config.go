@@ -1,10 +1,15 @@
 package config
 
+import (
+	"math/rand"
+)
+
 type Config struct {
 	PingOccurance int
 	HighRSI       float64
 	LowRSI        float64
 	RSIPeriod     int
+	ID            int
 }
 
 func NewConfig(opts ...func(*Config)) *Config {
@@ -13,6 +18,14 @@ func NewConfig(opts ...func(*Config)) *Config {
 		o(cfg)
 	}
 	return cfg
+}
+
+func SetID() func(*Config) {
+	return func(c *Config) {
+		min := 100000000000000000
+		max := 999999999999999999
+		c.ID = rand.Intn(max-min+1) + min
+	}
 }
 
 func ApplyOptions(config *Config, opts ...func(*Config)) {
@@ -52,6 +65,7 @@ func DefaultOptions() *Config {
 		SetHighRSI(70),
 		SetLowRSI(30),
 		SetRSIPeriod(14),
+		SetID(),
 	)
 	return config
 }
