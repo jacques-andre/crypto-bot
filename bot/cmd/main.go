@@ -47,7 +47,7 @@ func main() {
 			pingIndex = 0
 		}
 		// calculate RSI
-		if len(candleMap) >= 20 {
+		if len(candleMap) >= config.WarumupCandleLimit {
 			fmt.Printf("done warming, calculating rsi...\t")
 
 			candleSlice := utils.MapValuesToSlice(candleMap)

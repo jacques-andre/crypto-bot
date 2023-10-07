@@ -5,11 +5,12 @@ import (
 )
 
 type Config struct {
-	PingOccurance int
-	HighRSI       float64
-	LowRSI        float64
-	RSIPeriod     int
-	ID            int
+	PingOccurance      int
+	HighRSI            float64
+	LowRSI             float64
+	RSIPeriod          int
+	ID                 int
+	WarumupCandleLimit int
 }
 
 func NewConfig(opts ...func(*Config)) *Config {
@@ -52,6 +53,12 @@ func SetLowRSI(value float64) func(*Config) {
 	}
 }
 
+func SetWarmupCandleLimit(value int) func(*Config) {
+	return func(c *Config) {
+		c.WarumupCandleLimit = value
+	}
+}
+
 func SetRSIPeriod(value int) func(*Config) {
 	return func(c *Config) {
 		c.RSIPeriod = value
@@ -61,11 +68,12 @@ func SetRSIPeriod(value int) func(*Config) {
 func DefaultOptions() *Config {
 	config := &Config{}
 	ApplyOptions(config,
+		SetID(),
 		SetPingTimeout(5),
 		SetHighRSI(70),
 		SetLowRSI(30),
 		SetRSIPeriod(14),
-		SetID(),
+		SetWarmupCandleLimit(20),
 	)
 	return config
 }
