@@ -111,6 +111,7 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 				StartTime:  utils.ByteArrayToInt(time.GetStringBytes()),
 				OpenPrice:  utils.ByteArrayToFloat64(open.GetStringBytes()),
 				ClosePrice: utils.ByteArrayToFloat64(close.GetStringBytes()),
+				Symbol:     string(dataValue.Get("symbol").GetStringBytes()),
 			}
 			ch <- candle
 		}
