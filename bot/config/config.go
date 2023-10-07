@@ -70,8 +70,8 @@ func DefaultOptions() *Config {
 	ApplyOptions(config,
 		SetID(),
 		SetPingTimeout(5),
-		SetHighRSI(70),
-		SetLowRSI(30),
+		SetHighRSI(70-1.5),
+		SetLowRSI(30+1.5),
 		SetRSIPeriod(14),
 		SetWarmupCandleLimit(20),
 	)
