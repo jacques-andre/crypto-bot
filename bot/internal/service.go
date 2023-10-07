@@ -50,8 +50,8 @@ func (s *Service) CreateWebSocketConnection(endpoint string) (*websocket.Conn, e
 func (s *Service) SubscribeToKucoinStream(topic string) {
 	subscriptionMessage := map[string]interface{}{
 		"id":      s.Config.ID,
-		"type":    "subscribe",
 		"topic":   topic,
+		"type":    "subscribe",
 		"private": false,
 	}
 
@@ -74,6 +74,7 @@ func (s *Service) GetToken() (string, error) {
 	value, err := s.PostData("https://api.kucoin.com/api/v1/bullet-public", nil, nil)
 	if err != nil {
 		fmt.Printf("unable to make token request %s \n", err)
+		return "", err
 	}
 	tokenObj := value.GetObject("data")
 	tokenValue := tokenObj.Get("token").GetStringBytes()
