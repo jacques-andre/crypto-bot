@@ -83,12 +83,13 @@ func (s *Service) GetToken() (string, error) {
 
 func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 	for {
+		// TODO Refactor, consider topic for managing other coins
 		_, message, err := s.WebsocketConn.ReadMessage()
 		if err != nil {
 			log.Fatal(err)
 			return
 		}
-		fmt.Printf("msg: %s \n", message)
+		fmt.Printf("websocket raw msg: %s \n", message)
 		jsonValue, err := fastjson.ParseBytes(message)
 		var dataValue *fastjson.Object
 		var candles [][]*fastjson.Value
