@@ -3,7 +3,6 @@ package main
 import (
 	"cryptobot/config"
 	"cryptobot/internal"
-	"cryptobot/internal/technical"
 	"cryptobot/models"
 	"cryptobot/utils"
 	"fmt"
@@ -52,7 +51,7 @@ func main() {
 			fmt.Printf("done warming, calculating rsi...\t")
 
 			candleSlice := utils.MapValuesToSlice(candleMap)
-			rsiCalculations := technical.CalculateRSI(candleSlice, config.RSIPeriod)
+			rsiCalculations := internal.CalculateRSI(candleSlice, config.RSIPeriod)
 
 			var lastRSIValue float64
 			if len(rsiCalculations) >= 1 {

@@ -2,7 +2,6 @@ package internal
 
 import (
 	"bytes"
-	"compress/gzip"
 	"cryptobot/models"
 	"cryptobot/utils"
 	"errors"
@@ -11,7 +10,6 @@ import (
 	"log"
 	"net/http"
 	"net/url"
-	"time"
 
 	"github.com/gorilla/websocket"
 	"github.com/valyala/fastjson"
@@ -31,74 +29,6 @@ func NewService(client *http.Client) *Service {
 	return &Service{
 		HttpClient: client,
 	}
-}
-
-func ParseRequest(apiUrl string, requestOptions *RequestOptions) *http.Request {
-	req, err := http.NewRequest("GET", apiUrl, nil)
-	if err != nil {
-		fmt.Printf("unable to make request \n, %s", err)
-	}
-	// create request
-	q := req.URL.Query()
-
-	// add url params
-	for key, value := range requestOptions.Params {
-		if q.Has(key) {
-			q.Del(key)
-		}
-		q.Add(key, value)
-	}
-	// add headers
-	for key, value := range requestOptions.Headers {
-		if len(req.Header.Get(key)) >= 1 {
-			req.Header.Del(key)
-		}
-		req.Header.Add(key, value)
-	}
-	req.URL.RawQuery = q.Encode()
-	return req
-}
-
-func (s *Service) DoRequestBuf(req *http.Request) ([]byte, error) {
-	startTime := time.Now()
-	fmt.Printf("making request.... %s \t", req.URL)
-
-	resp, err := s.HttpClient.Do(req)
-	if err != nil {
-		fmt.Printf("unable to make request \n %s", err)
-		return nil, err
-	}
-	defer resp.Body.Close()
-
-	elapsedTime := time.Since(startTime)
-	fmt.Printf("request took %s \n", elapsedTime)
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, errors.New(resp.Status)
-	}
-
-	var bodyReader io.Reader = resp.Body
-
-	// Check if the response is encoded with gzip or compress
-	if resp.Header.Get("Content-Encoding") == "gzip" || resp.Header.Get("Content-Encoding") == "compress" {
-		// Create a gzip reader to decompress the response body
-		gzipReader, err := gzip.NewReader(resp.Body)
-		if err != nil {
-			fmt.Printf("unable to create gzip reader \n %s", err)
-			return nil, err
-		}
-		defer gzipReader.Close()
-		bodyReader = gzipReader
-	}
-
-	// Create a buffer to read the response body
-	buffer := bytes.NewBuffer(make([]byte, 0, 8192))
-	_, err = io.Copy(buffer, bodyReader)
-	if err != nil {
-		fmt.Printf("unable to read body \n %s", err)
-		return nil, err
-	}
-	return buffer.Bytes(), nil
 }
 
 func (s *Service) CreateWebSocketConnection(endpoint string) (*websocket.Conn, error) {

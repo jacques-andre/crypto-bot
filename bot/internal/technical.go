@@ -1,4 +1,4 @@
-package technical
+package internal
 
 import (
 	"cryptobot/models"
