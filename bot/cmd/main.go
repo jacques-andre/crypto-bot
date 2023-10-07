@@ -48,7 +48,7 @@ func main() {
 		}
 		// calculate RSI
 		if len(candleMap) >= config.WarumupCandleLimit {
-			fmt.Printf("done warming, calculating rsi...\t")
+			fmt.Printf("done warming, calculating rsi...\n")
 
 			candleSlice := utils.MapValuesToSlice(candleMap)
 			rsiCalculations := internal.CalculateRSI(candleSlice, config.RSIPeriod)
