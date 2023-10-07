@@ -53,8 +53,11 @@ func main() {
 
 			candleSlice := utils.MapValuesToSlice(candleMap)
 			rsiCalculations := technical.CalculateRSI(candleSlice, config.RSIPeriod)
-			lastRSIValue := rsiCalculations[len(rsiCalculations)-1]
 
+			var lastRSIValue float64
+			if len(rsiCalculations) >= 1 {
+				lastRSIValue = rsiCalculations[len(rsiCalculations)-1]
+			}
 			fmt.Printf("rsi LAST value: %v \n", lastRSIValue)
 			if lastRSIValue <= config.LowRSI {
 				fmt.Printf("would buy here v: %+v \n", v)
