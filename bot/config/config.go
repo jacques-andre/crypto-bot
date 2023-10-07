@@ -4,6 +4,7 @@ type Config struct {
 	PingOccurance int
 	HighRSI       float64
 	LowRSI        float64
+	RSIPeriod     int
 }
 
 func NewConfig(opts ...func(*Config)) *Config {
@@ -12,6 +13,12 @@ func NewConfig(opts ...func(*Config)) *Config {
 		o(cfg)
 	}
 	return cfg
+}
+
+func ApplyOptions(config *Config, opts ...func(*Config)) {
+	for _, o := range opts {
+		o(config)
+	}
 }
 
 func SetPingTimeout(timeout int) func(*Config) {
@@ -32,10 +39,19 @@ func SetLowRSI(value float64) func(*Config) {
 	}
 }
 
-func DefaultOptions() func(*Config) {
+func SetRSIPeriod(value int) func(*Config) {
 	return func(c *Config) {
-		c.PingOccurance = 5
-		c.HighRSI = 70
-		c.LowRSI = 30
+		c.RSIPeriod = value
 	}
+}
+
+func DefaultOptions() *Config {
+	config := &Config{}
+	ApplyOptions(config,
+		SetPingTimeout(5),
+		SetHighRSI(70),
+		SetLowRSI(30),
+		SetRSIPeriod(14),
+	)
+	return config
 }

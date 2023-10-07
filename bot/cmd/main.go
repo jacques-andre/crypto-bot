@@ -11,7 +11,7 @@ import (
 )
 
 func main() {
-	config := config.NewConfig(config.DefaultOptions())
+	config := config.DefaultOptions()
 	client := http.DefaultClient
 	service := internal.NewService(client)
 
@@ -52,7 +52,7 @@ func main() {
 			fmt.Printf("done warming, calculating rsi...\t")
 
 			candleSlice := utils.MapValuesToSlice(candleMap)
-			rsiCalculations := technical.CalculateRSI(candleSlice, 14)
+			rsiCalculations := technical.CalculateRSI(candleSlice, config.RSIPeriod)
 			lastRSIValue := rsiCalculations[len(rsiCalculations)-1]
 
 			fmt.Printf("rsi LAST value: %v \n", lastRSIValue)
