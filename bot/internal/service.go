@@ -86,8 +86,10 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 		// TODO Refactor, consider topic for managing other coins
 		_, message, err := s.WebsocketConn.ReadMessage()
 		if err != nil {
-			log.Fatal(err)
-			return
+			if websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseAbnormalClosure) {
+				fmt.Printf("error reading websocket: %s \n", err)
+			}
+			break
 		}
 		fmt.Printf("websocket raw msg: %s \n", message)
 		jsonValue, err := fastjson.ParseBytes(message)
