@@ -36,6 +36,7 @@ func main() {
 	pingIndex := 0
 
 	haveBought := false
+	var boughtCandle models.Candle
 	// read on channel
 	for v := range candleChannel {
 		fmt.Printf("raw candle: %+v \n", v)
@@ -47,6 +48,9 @@ func main() {
 			fmt.Printf("sending ping... \n")
 			service.PingStream()
 			pingIndex = 0
+		}
+		if haveBought {
+			fmt.Printf("in a buy, candle: %+v \n", boughtCandle)
 		}
 		// calculate RSI
 		if len(candleMap) >= config.WarumupCandleLimit {
@@ -63,6 +67,7 @@ func main() {
 			if !haveBought && lastRSIValue <= config.LowRSI {
 				fmt.Printf("would buy here v: %+v \n", v)
 				haveBought = true
+				boughtCandle = v
 			}
 			if haveBought && lastRSIValue >= config.HighRSI {
 				fmt.Printf("would sell here v: %+v \n", v)
