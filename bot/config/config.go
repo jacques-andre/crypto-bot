@@ -11,6 +11,7 @@ type Config struct {
 	RSIPeriod          int
 	ID                 int
 	WarumupCandleLimit int
+	PongWait           int
 }
 
 func NewConfig(opts ...func(*Config)) *Config {
@@ -65,6 +66,12 @@ func SetRSIPeriod(value int) func(*Config) {
 	}
 }
 
+func SetPongWait(value int) func(*Config) {
+	return func(c *Config) {
+		c.PongWait = value
+	}
+}
+
 func DefaultOptions() *Config {
 	config := &Config{}
 	ApplyOptions(config,
@@ -74,6 +81,7 @@ func DefaultOptions() *Config {
 		SetLowRSI(30+1.5),
 		SetRSIPeriod(14),
 		SetWarmupCandleLimit(20),
+		SetPongWait(60),
 	)
 	return config
 }

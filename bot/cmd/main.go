@@ -30,7 +30,7 @@ func main() {
 
 	// make a channel go routine to write
 	candleChannel := make(chan models.Candle)
-	go service.HandleWebSocketMessages(candleChannel)
+	go service.ReadSocketMessages(candleChannel)
 
 	candleMap := make(map[int]models.Candle)
 	pingIndex := 0

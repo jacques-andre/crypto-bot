@@ -11,6 +11,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"time"
 
 	"github.com/gorilla/websocket"
 	"github.com/valyala/fastjson"
@@ -54,10 +55,7 @@ func (s *Service) SubscribeToKucoinStream(topic string) {
 		"type":    "subscribe",
 		"private": false,
 	}
-
-	if err := s.WebsocketConn.WriteJSON(subscriptionMessage); err != nil {
-		log.Fatal(err)
-	}
+	s.WriteSocketMessage(subscriptionMessage)
 }
 
 func (s *Service) PingStream() {
@@ -65,9 +63,7 @@ func (s *Service) PingStream() {
 		"id":   s.Config.ID,
 		"type": "ping",
 	}
-	if err := s.WebsocketConn.WriteJSON(message); err != nil {
-		log.Fatal(err)
-	}
+	s.WriteSocketMessage(message)
 }
 
 func (s *Service) GetToken() (string, error) {
@@ -81,30 +77,51 @@ func (s *Service) GetToken() (string, error) {
 	return string(tokenValue), nil
 }
 
-func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
+func (s *Service) WriteSocketMessage(msg map[string]interface{}) error {
+	if err := s.WebsocketConn.WriteJSON(msg); err != nil {
+		fmt.Printf("error sending json to websocket %s \n", err)
+		return err
+	}
+	return nil
+}
+
+func (s *Service) ReadSocketMessages(ch chan<- models.Candle) {
+	defer func() {
+		s.WebsocketConn.Close()
+	}()
+	// set defaults for websocket
+	s.WebsocketConn.SetReadDeadline(time.Now().Add(time.Duration(s.Config.PongWait)))
+	s.WebsocketConn.SetPongHandler(func(string) error {
+		s.WebsocketConn.SetReadDeadline(time.Now().Add(time.Duration(s.Config.PongWait)))
+		return nil
+	})
 	for {
-		// TODO Refactor, consider topic for managing other coins
 		_, message, err := s.WebsocketConn.ReadMessage()
 		if err != nil {
+			log.Printf("error: %v \n", err)
 			if websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseAbnormalClosure) {
-				fmt.Printf("error reading websocket: %s \n", err)
+				log.Printf("error (unexpected close error): %v \n", err)
 			}
 			break
 		}
 		fmt.Printf("websocket raw msg: %s \n", message)
+
+		// parse websocket to fastjson
 		jsonValue, err := fastjson.ParseBytes(message)
+		if err != nil {
+			fmt.Printf("unable to parse to json %s \n", err)
+			break
+		}
 		var dataValue *fastjson.Object
 		var candles [][]*fastjson.Value
-
 		dataValue = jsonValue.GetObject("data")
 
+		// check the parsed json for the candle array, append
 		if dataValue != nil && dataValue.Get("candles") != nil {
 			candlesMsg, _ := dataValue.Get("candles").Array()
 			candles = append(candles, candlesMsg)
 		}
-		if err != nil {
-			fmt.Printf("unable to convert to fastjson \n")
-		}
+		// go through candles, parse to struct
 		for _, k := range candles {
 			time := k[0]
 			open := k[1]
@@ -115,6 +132,7 @@ func (s *Service) HandleWebSocketMessages(ch chan<- models.Candle) {
 				ClosePrice: utils.ByteArrayToFloat64(close.GetStringBytes()),
 				Symbol:     string(dataValue.Get("symbol").GetStringBytes()),
 			}
+			// send to channel
 			ch <- candle
 		}
 	}
