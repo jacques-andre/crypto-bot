@@ -8,10 +8,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"net/url"
-	"time"
 
 	"github.com/gorilla/websocket"
 	"github.com/valyala/fastjson"
@@ -89,18 +87,12 @@ func (s *Service) ReadSocketMessages(ch chan<- models.Candle) {
 	defer func() {
 		s.WebsocketConn.Close()
 	}()
-	// set defaults for websocket
-	s.WebsocketConn.SetReadDeadline(time.Now().Add(time.Duration(s.Config.PongWait)))
-	s.WebsocketConn.SetPongHandler(func(string) error {
-		s.WebsocketConn.SetReadDeadline(time.Now().Add(time.Duration(s.Config.PongWait)))
-		return nil
-	})
 	for {
 		_, message, err := s.WebsocketConn.ReadMessage()
 		if err != nil {
-			log.Printf("error: %v \n", err)
+			fmt.Printf("error: %v \n", err)
 			if websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseAbnormalClosure) {
-				log.Printf("error (unexpected close error): %v \n", err)
+				fmt.Printf("error (unexpected close error): %v \n", err)
 			}
 			break
 		}
