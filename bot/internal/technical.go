@@ -17,7 +17,6 @@ func CalculateRSI(candles []models.Candle, period int) []float64 {
 	for _, v := range candles {
 		closePrices = append(closePrices, v.ClosePrice)
 	}
-	fmt.Printf("close prices: %+v \n", closePrices)
 	_, rsi := indicator.RsiPeriod(period, closePrices)
 	return rsi
 }
