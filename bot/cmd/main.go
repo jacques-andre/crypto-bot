@@ -30,6 +30,7 @@ func main() {
 	pingIndex := 0
 
 	haveBought := false
+	var boughtRSI float64
 	var boughtCandle models.Candle
 	// read on channel
 	for v := range candleChannel {
@@ -62,6 +63,7 @@ func main() {
 				fmt.Printf("would buy here v: %+v \n", v)
 				haveBought = true
 				boughtCandle = v
+				boughtRSI = lastRSIValue
 			}
 			if haveBought && lastRSIValue >= config.HighRSI {
 				fmt.Printf("would sell here v: %+v \n", v)
