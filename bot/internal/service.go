@@ -116,7 +116,7 @@ func (s *Service) HandleWebSocketConnection(ch chan<- models.Candle) error {
 		jsonValue, err := fastjson.ParseBytes(message)
 		if err != nil {
 			fmt.Printf("unable to parse to json %s \n", err)
-			break
+			return err
 		}
 		var dataValue *fastjson.Object
 		var candles [][]*fastjson.Value
@@ -142,7 +142,6 @@ func (s *Service) HandleWebSocketConnection(ch chan<- models.Candle) error {
 			ch <- candle
 		}
 	}
-	return nil
 }
 
 func (s *Service) ReadSocketMessages(ch chan<- models.Candle) {
