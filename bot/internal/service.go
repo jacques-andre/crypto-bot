@@ -19,6 +19,7 @@ type Service struct {
 	HttpClient    *http.Client
 	WebsocketConn *websocket.Conn
 	Config        *config.Config
+	ExitChannel   chan struct{}
 }
 
 type RequestOptions struct {
@@ -26,10 +27,11 @@ type RequestOptions struct {
 	Params  map[string]string
 }
 
-func NewService(client *http.Client, config *config.Config) *Service {
+func NewService(client *http.Client, config *config.Config, exitChannel chan struct{}) *Service {
 	return &Service{
-		HttpClient: client,
-		Config:     config,
+		HttpClient:  client,
+		Config:      config,
+		ExitChannel: exitChannel,
 	}
 }
 
@@ -79,6 +81,66 @@ func (s *Service) WriteSocketMessage(msg map[string]interface{}) error {
 	if err := s.WebsocketConn.WriteJSON(msg); err != nil {
 		fmt.Printf("error sending json to websocket %s \n", err)
 		return err
+	}
+	return nil
+}
+
+func (s *Service) HandleWebSocketConnection(ch chan<- models.Candle) error {
+	// get token
+	token, err := s.GetToken()
+	if err != nil {
+		fmt.Printf("unable to get token %s \n", err)
+	}
+
+	// get connection
+	conn, err := s.CreateWebSocketConnection(fmt.Sprintf("wss://ws-api-spot.kucoin.com?token=%s", token))
+	if err != nil {
+		fmt.Printf("unable to create socket connection")
+	}
+	s.WebsocketConn = conn
+	s.SubscribeToKucoinStream("/market/candles:BTC-USDT_1min")
+
+	for {
+		_, message, err := s.WebsocketConn.ReadMessage()
+		if err != nil {
+			fmt.Printf("error: %v \n", err)
+			if websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseAbnormalClosure) {
+				fmt.Printf("error (unexpected close error): %v \n", err)
+			}
+			close(s.ExitChannel)
+			return err
+		}
+		fmt.Printf("websocket raw msg: %s \n", message)
+
+		// parse websocket to fastjson
+		jsonValue, err := fastjson.ParseBytes(message)
+		if err != nil {
+			fmt.Printf("unable to parse to json %s \n", err)
+			break
+		}
+		var dataValue *fastjson.Object
+		var candles [][]*fastjson.Value
+		dataValue = jsonValue.GetObject("data")
+
+		// check the parsed json for the candle array, append
+		if dataValue != nil && dataValue.Get("candles") != nil {
+			candlesMsg, _ := dataValue.Get("candles").Array()
+			candles = append(candles, candlesMsg)
+		}
+		// go through candles, parse to struct
+		for _, k := range candles {
+			time := k[0]
+			open := k[1]
+			close := k[2]
+			candle := models.Candle{
+				StartTime:  utils.ByteArrayToInt(time.GetStringBytes()),
+				OpenPrice:  utils.ByteArrayToFloat64(open.GetStringBytes()),
+				ClosePrice: utils.ByteArrayToFloat64(close.GetStringBytes()),
+				Symbol:     string(dataValue.Get("symbol").GetStringBytes()),
+			}
+			// send to channel
+			ch <- candle
+		}
 	}
 	return nil
 }

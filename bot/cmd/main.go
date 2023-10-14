@@ -7,31 +7,26 @@ import (
 	"cryptobot/utils"
 	"fmt"
 	"net/http"
+	"time"
 )
 
 func main() {
 	config := config.DefaultOptions()
 	client := http.DefaultClient
-	service := internal.NewService(client, config)
-
-	// get token
-	token, err := service.GetToken()
-	if err != nil {
-		fmt.Printf("unable to get token %s \n", err)
-	}
-
-	// get connection
-	conn, err := service.CreateWebSocketConnection(fmt.Sprintf("wss://ws-api-spot.kucoin.com?token=%s", token))
-	if err != nil {
-		fmt.Printf("unable to create socket connection")
-	}
-	service.WebsocketConn = conn
-	service.SubscribeToKucoinStream("/market/candles:BTC-USDT_1min")
-
-	// make a channel go routine to write
+	exitChannel := make(chan struct{})
 	candleChannel := make(chan models.Candle)
-	go service.ReadSocketMessages(candleChannel)
+	service := internal.NewService(client, config, exitChannel)
 
+	go func() {
+		for {
+			err := service.HandleWebSocketConnection(candleChannel)
+			if err != nil {
+				fmt.Printf("error connecting to websocket %s \n", err)
+			}
+			fmt.Printf("retrying.... \n")
+			time.Sleep(time.Second * 5)
+		}
+	}()
 	candleMap := make(map[int]models.Candle)
 	pingIndex := 0
 
