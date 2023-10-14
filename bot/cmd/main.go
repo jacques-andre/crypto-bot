@@ -45,7 +45,7 @@ func main() {
 			pingIndex = 0
 		}
 		if haveBought {
-			fmt.Printf("in a buy, RSI: %d, candle: %+v \n", boughtRSI, boughtCandle)
+			fmt.Printf("in a buy, RSI: %f, candle: %+v \n", boughtRSI, boughtCandle)
 		}
 		// calculate RSI
 		if len(candleMap) >= config.WarumupCandleLimit {
