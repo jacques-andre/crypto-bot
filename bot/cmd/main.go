@@ -13,9 +13,8 @@ import (
 func main() {
 	config := config.DefaultOptions()
 	client := http.DefaultClient
-	exitChannel := make(chan struct{})
 	candleChannel := make(chan models.Candle)
-	service := internal.NewService(client, config, exitChannel)
+	service := internal.NewService(client, config)
 
 	go func() {
 		for {

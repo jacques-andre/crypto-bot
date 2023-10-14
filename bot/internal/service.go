@@ -19,7 +19,6 @@ type Service struct {
 	HttpClient    *http.Client
 	WebsocketConn *websocket.Conn
 	Config        *config.Config
-	ExitChannel   chan struct{}
 }
 
 type RequestOptions struct {
@@ -27,11 +26,10 @@ type RequestOptions struct {
 	Params  map[string]string
 }
 
-func NewService(client *http.Client, config *config.Config, exitChannel chan struct{}) *Service {
+func NewService(client *http.Client, config *config.Config) *Service {
 	return &Service{
-		HttpClient:  client,
-		Config:      config,
-		ExitChannel: exitChannel,
+		HttpClient: client,
+		Config:     config,
 	}
 }
 
@@ -107,7 +105,6 @@ func (s *Service) HandleWebSocketConnection(ch chan<- models.Candle) error {
 			if websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseAbnormalClosure) {
 				fmt.Printf("error (unexpected close error): %v \n", err)
 			}
-			close(s.ExitChannel)
 			return err
 		}
 		fmt.Printf("websocket raw msg: %s \n", message)
