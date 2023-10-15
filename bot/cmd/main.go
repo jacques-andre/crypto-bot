@@ -13,12 +13,12 @@ import (
 func main() {
 	config := config.DefaultOptions()
 	client := http.DefaultClient
-	candleChannel := make(chan models.Candle)
+	websocketCandleChannel := make(chan models.Candle)
 	service := internal.NewService(client, config)
 
 	go func() {
 		for {
-			err := service.HandleWebSocketConnection(candleChannel)
+			err := service.HandleWebSocketConnection(websocketCandleChannel)
 			if err != nil {
 				fmt.Printf("error connecting to websocket %s \n", err)
 			}
@@ -26,14 +26,14 @@ func main() {
 			time.Sleep(time.Second * 5)
 		}
 	}()
+
 	candleMap := make(map[int]models.Candle)
 	pingIndex := 0
-
 	haveBought := false
 	var boughtRSI float64
 	var boughtCandle models.Candle
 	// read on channel
-	for v := range candleChannel {
+	for v := range websocketCandleChannel {
 		fmt.Printf("raw candle: %+v \n", v)
 		pingIndex++
 		candleMap[v.StartTime] = v
@@ -44,32 +44,39 @@ func main() {
 			service.PingStream()
 			pingIndex = 0
 		}
+		// logging
 		if haveBought {
 			fmt.Printf("in a buy, RSI: %f, candle: %+v \n", boughtRSI, boughtCandle)
 		}
-		// calculate RSI
+
+		// if we have warmed up
 		if len(candleMap) >= config.WarumupCandleLimit {
 			fmt.Printf("done warming, calculating rsi...\n")
+
 			candleSlice := utils.MapValuesToSlice(candleMap)
 			rsiCalculations := internal.CalculateRSI(candleSlice, config.RSIPeriod)
-
 			var lastRSIValue float64
+
+			// get last value from RSI
 			if len(rsiCalculations) >= 1 {
 				lastRSIValue = rsiCalculations[len(rsiCalculations)-1]
 			}
 			fmt.Printf("rsi LAST value: %v \n", lastRSIValue)
 
+			// buy
 			if !haveBought && lastRSIValue <= config.LowRSI {
 				fmt.Printf("would buy here v: %+v \n", v)
 				haveBought = true
 				boughtCandle = v
 				boughtRSI = lastRSIValue
 			}
+			// sell
 			if haveBought && lastRSIValue >= config.HighRSI {
 				fmt.Printf("would sell here v: %+v \n", v)
 				haveBought = false
 			}
 		}
+		// logging
 		fmt.Printf("candle map len %d \n", len(candleMap))
 	}
 }
