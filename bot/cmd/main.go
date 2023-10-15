@@ -47,6 +47,7 @@ func main() {
 		// logging
 		if haveBought {
 			fmt.Printf("in a buy, RSI: %f, candle: %+v \n", boughtRSI, boughtCandle)
+			fmt.Printf("diff to current (curr-bought): %f \n", v.ClosePrice-boughtCandle.ClosePrice)
 		}
 
 		// if we have warmed up
