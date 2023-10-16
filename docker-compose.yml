@@ -6,3 +6,16 @@ services:
     build:
       context: ./bot
     image: crypto-bot:latest
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=9pg6qacMs5vHyaK
+      - POSTGRES_DB=cryptobotdb
+      - POSTGRES_LOG_STATEMENTS=all
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+      - ./scripts/init-dev.sql:/docker-entrypoint-initdb.d/init.sql  # Mount the SQL script
