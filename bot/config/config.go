@@ -1,17 +1,39 @@
 package config
 
 import (
+	"fmt"
+	"log"
 	"math/rand"
+	"os"
+
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
-	PingOccurance      int
-	HighRSI            float64
-	LowRSI             float64
-	RSIPeriod          int
-	ID                 int
-	WarumupCandleLimit int
-	PongWait           int
+	PingOccurance            int
+	HighRSI                  float64
+	LowRSI                   float64
+	RSIPeriod                int
+	ID                       int
+	WarumupCandleLimit       int
+	PongWait                 int
+	DatabaseConnectionString string
+}
+
+func LoadEnv() {
+	// Load the .env file
+	if err := godotenv.Load(); err != nil {
+		log.Fatalf("Error loading .env file: %v", err)
+	}
+}
+
+func GetEnv(key string) string {
+	// Retrieve an environment variable by key
+	value, exists := os.LookupEnv(key)
+	if !exists {
+		log.Fatalf("Environment variable %s is not set", key)
+	}
+	return value
 }
 
 func NewConfig(opts ...func(*Config)) *Config {
@@ -72,6 +94,12 @@ func SetPongWait(value int) func(*Config) {
 	}
 }
 
+func SetDatabaseConnectionString() func(*Config) {
+	return func(s *Config) {
+		s.DatabaseConnectionString = fmt.Sprintf("postgres://%s:%s@%s:5432/%s", GetEnv("DB_USERNAME"), GetEnv("DB_PASSWORD"), GetEnv("DB_HOST"), GetEnv("DB_NAME"))
+	}
+}
+
 func DefaultOptions() *Config {
 	config := &Config{}
 	ApplyOptions(config,
@@ -82,6 +110,7 @@ func DefaultOptions() *Config {
 		SetRSIPeriod(14),
 		SetWarmupCandleLimit(20),
 		SetPongWait(60),
+		SetDatabaseConnectionString(),
 	)
 	return config
 }

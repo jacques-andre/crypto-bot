@@ -16,6 +16,14 @@ func main() {
 	websocketCandleChannel := make(chan models.Candle)
 	service := internal.NewService(client, config)
 
+	// test attempt to connect to db
+	db, err := internal.ConnectToDB()
+	if err != nil {
+		fmt.Printf("unable to connect to db, error: %s \n", err)
+		panic("")
+	}
+	fmt.Printf("connected to db %+v \n", db)
+
 	go func() {
 		for {
 			err := service.HandleWebSocketConnection(websocketCandleChannel)
