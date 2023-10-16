@@ -1,8 +1,8 @@
 package main
 
 import (
-	"cryptobot/config"
 	"cryptobot/internal"
+	"cryptobot/internal/config"
 	"cryptobot/models"
 	"cryptobot/utils"
 	"fmt"

@@ -2,7 +2,7 @@ package internal
 
 import (
 	"context"
-	"cryptobot/config"
+	"cryptobot/internal/config"
 	"cryptobot/models"
 	"fmt"
 
