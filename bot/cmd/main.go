@@ -11,6 +11,8 @@ import (
 )
 
 func main() {
+	config.LoadEnv()
+	time.Sleep(time.Second * 5) // sleep for db conn
 	config := config.DefaultOptions()
 	client := http.DefaultClient
 	websocketCandleChannel := make(chan models.Candle)
@@ -46,6 +48,11 @@ func main() {
 		pingIndex++
 		candleMap[v.StartTime] = v
 
+		// insert candle
+		err := db.InsertCandle(&v)
+		if err != nil {
+			fmt.Printf("unable to insert candle %+v %s \n", v, err)
+		}
 		// ping web server (keep alive)
 		if pingIndex == config.PingOccurance {
 			fmt.Printf("sending ping... \n")
