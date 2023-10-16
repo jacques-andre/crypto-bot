@@ -48,11 +48,6 @@ func main() {
 		pingIndex++
 		candleMap[v.StartTime] = v
 
-		// insert candle
-		err := db.InsertCandle(&v)
-		if err != nil {
-			fmt.Printf("unable to insert candle %+v %s \n", v, err)
-		}
 		// ping web server (keep alive)
 		if pingIndex == config.PingOccurance {
 			fmt.Printf("sending ping... \n")
@@ -94,5 +89,12 @@ func main() {
 		}
 		// logging
 		fmt.Printf("candle map len %d \n", len(candleMap))
+		for _, mapCandle := range candleMap {
+			// insert candle
+			err := db.InsertCandle(&mapCandle)
+			if err != nil {
+				fmt.Printf("unable to insert candle %+v %s \n", v, err)
+			}
+		}
 	}
 }

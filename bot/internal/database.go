@@ -30,13 +30,27 @@ func ConnectToDB() (*Postgres, error) {
 }
 
 func (p *Postgres) InsertCandle(candle *models.Candle) error {
-	query := `
-		INSERT INTO candles (open_price, close_price, start_time, symbol)
-		VALUES ($1, $2, $3, $4)
-	`
-	_, err := p.dbCon.Exec(context.Background(), query, candle.OpenPrice, candle.ClosePrice, candle.StartTime, candle.Symbol)
+	// Query to check if a record with the same Symbol and StartTime already exists
+	checkQuery := `
+			SELECT COUNT(*)
+			FROM candles
+			WHERE symbol = $1 AND start_time = $2
+		`
+	var count int
+	err := p.dbCon.QueryRow(context.Background(), checkQuery, candle.Symbol, candle.StartTime).Scan(&count)
 	if err != nil {
 		return err
+	}
+	// If count is zero, insert the new record
+	if count == 0 {
+		insertQuery := `
+				INSERT INTO candles (open_price, close_price, start_time, symbol)
+				VALUES ($1, $2, $3, $4)
+			`
+		_, err := p.dbCon.Exec(context.Background(), insertQuery, candle.OpenPrice, candle.ClosePrice, candle.StartTime, candle.Symbol)
+		if err != nil {
+			return err
+		}
 	}
 	return nil
 }
