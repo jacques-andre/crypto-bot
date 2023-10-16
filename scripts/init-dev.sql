@@ -8,3 +8,11 @@ CREATE TABLE candles (
     symbol TEXT,
     inserted_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+CREATE TABLE trades (
+    trade_id SERIAL PRIMARY KEY,
+    symbol VARCHAR(50),
+    trade_type VARCHAR(10), -- 'buy' or 'sell'
+    price DOUBLE PRECISION,
+    inserted_at TIMESTAMPTZ DEFAULT NOW()
+);
