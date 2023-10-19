@@ -78,7 +78,7 @@ func (p *Postgres) InsertTrade(trade *models.Trade) error {
 		// If the trade does not exist, insert a new record
 		insertQuery := `
             INSERT INTO trades (trade_uuid, symbol, buy_price)
-            VALUES ($1, $2, $3, $4)
+            VALUES ($1, $2, $3)
         `
 		_, err := p.dbCon.Exec(context.Background(), insertQuery, trade.TradeID, trade.Symbol, trade.BuyPrice)
 		if err != nil {
