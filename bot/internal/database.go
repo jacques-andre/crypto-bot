@@ -6,6 +6,7 @@ import (
 	"cryptobot/models"
 	"fmt"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -48,6 +49,38 @@ func (p *Postgres) InsertCandle(candle *models.Candle) error {
 				VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 			`
 		_, err := p.dbCon.Exec(context.Background(), insertQuery, candle.OpenPrice, candle.ClosePrice, candle.HighPrice, candle.LowPrice, candle.Volume, candle.StartTime, candle.TimeRange, candle.Symbol)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (p *Postgres) InsertTrade(trade *models.Trade) error {
+	// Check if a trade with the same trade_uuid exists
+	var existingID int
+	err := p.dbCon.QueryRow(context.Background(), "SELECT trade_id FROM trades WHERE trade_uuid = $1", trade.TradeID).Scan(&existingID)
+	if err != nil && err != pgx.ErrNoRows {
+		return err
+	}
+	if existingID != 0 {
+		// If the trade already exists, update it with the sell price
+		updateQuery := `
+            UPDATE trades
+            SET sell_price = $1
+            WHERE trade_id = $2
+        `
+		_, err := p.dbCon.Exec(context.Background(), updateQuery, trade.SellPrice, existingID)
+		if err != nil {
+			return err
+		}
+	} else {
+		// If the trade does not exist, insert a new record
+		insertQuery := `
+            INSERT INTO trades (trade_uuid, symbol, buy_price)
+            VALUES ($1, $2, $3, $4)
+        `
+		_, err := p.dbCon.Exec(context.Background(), insertQuery, trade.TradeID, trade.Symbol, trade.BuyPrice)
 		if err != nil {
 			return err
 		}

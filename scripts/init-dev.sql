@@ -15,8 +15,9 @@ CREATE TABLE candles (
 
 CREATE TABLE trades (
     trade_id SERIAL PRIMARY KEY,
+    trade_uuid TEXT,
     symbol VARCHAR(50),
-    trade_type VARCHAR(10), -- 'buy' or 'sell'
-    price DOUBLE PRECISION,
+    buy_price DOUBLE PRECISION,
+    sell_price DOUBLE PRECISION,
     inserted_at TIMESTAMPTZ DEFAULT NOW()
 );

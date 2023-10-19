@@ -39,9 +39,8 @@ func main() {
 
 	candleMap := make(map[int]models.Candle)
 	pingIndex := 0
-	haveBought := false
 	var boughtRSI float64
-	var boughtCandle models.Candle
+	var currentTrade *models.Trade
 	// read on channel
 	for v := range websocketCandleChannel {
 		fmt.Printf("raw candle: %+v \n", v)
@@ -54,17 +53,16 @@ func main() {
 			service.PingStream()
 			pingIndex = 0
 		}
-		// logging
-		if haveBought {
-			percentDiff := ((v.ClosePrice - boughtCandle.ClosePrice) / boughtCandle.ClosePrice) * 100
-			fmt.Printf("in a buy, RSI: %f, candle: %+v \n", boughtRSI, boughtCandle)
-			fmt.Printf("diff to current (curr-bought): %f \n", v.ClosePrice-boughtCandle.ClosePrice)
+		// logging, in buy
+		if currentTrade != nil {
+			percentDiff := ((v.ClosePrice - currentTrade.BuyPrice) / currentTrade.BuyPrice) * 100
+			fmt.Printf("in a buy, RSI: %f, candle: %+v \n", boughtRSI, currentTrade.BuyPrice)
+			fmt.Printf("diff to current (curr-bought): %f \n", v.ClosePrice-currentTrade.BuyPrice)
 			fmt.Printf("percent diff: %f \n", percentDiff)
 		}
-
 		// if we have warmed up
 		if len(candleMap) >= config.WarumupCandleLimit {
-			fmt.Printf("done warming, calculating rsi...\n")
+			fmt.Printf("done warming... \n")
 
 			candleSlice := utils.MapValuesToSlice(candleMap)
 			rsiCalculations := internal.CalculateRSI(candleSlice, config.RSIPeriod)
@@ -77,20 +75,29 @@ func main() {
 			fmt.Printf("rsi LAST value: %v \n", lastRSIValue)
 
 			// buy
-			if !haveBought && lastRSIValue <= config.LowRSI {
+			if currentTrade == nil && lastRSIValue <= config.LowRSI {
 				fmt.Printf("would buy here v: %+v \n", v)
-				haveBought = true
-				boughtCandle = v
+				currentTrade = internal.NewTrade(v.ClosePrice)
+
+				err := db.InsertTrade(currentTrade)
+				if err != nil {
+					fmt.Printf("unable to insert trade %s", err)
+				}
 				boughtRSI = lastRSIValue
 			}
 			// sell
-			if haveBought && lastRSIValue >= config.HighRSI {
+			if currentTrade != nil && lastRSIValue >= config.HighRSI {
 				fmt.Printf("would sell here v: %+v \n", v)
-				haveBought = false
+				currentTrade.SellPrice = v.ClosePrice
+				err := db.InsertTrade(currentTrade)
+				if err != nil {
+					fmt.Printf("unable to update trade %s", err)
+				}
+				currentTrade = nil // reset trade
 			}
 		}
-		// logging
 		fmt.Printf("candle map len %d \n", len(candleMap))
+		// insert new candles to db
 		for _, mapCandle := range candleMap {
 			// insert candle
 			err := db.InsertCandle(&mapCandle)
