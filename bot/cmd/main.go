@@ -11,6 +11,7 @@ import (
 )
 
 func main() {
+	// load initial config
 	config.LoadEnv()
 	time.Sleep(time.Second * 5) // sleep for db conn
 	config := config.DefaultOptions()
@@ -26,6 +27,7 @@ func main() {
 	}
 	fmt.Printf("connected to db %+v \n", db)
 
+	// This goroutine continuously attempts to establish a WebSocket connection to fetch data
 	go func() {
 		for {
 			err := service.HandleWebSocketConnection(websocketCandleChannel, "1min")
@@ -37,13 +39,16 @@ func main() {
 		}
 	}()
 
+	// update on new candles
 	candleMap := make(map[int]models.Candle)
 	pingIndex := 0
 	var boughtRSI float64
 	var currentTrade *models.Trade
+
 	// read on channel
 	for v := range websocketCandleChannel {
 		fmt.Printf("raw candle: %+v \n", v)
+		// update
 		pingIndex++
 		candleMap[v.StartTime] = v
 
@@ -64,6 +69,7 @@ func main() {
 		if len(candleMap) >= config.WarumupCandleLimit {
 			fmt.Printf("done warming... \n")
 
+			// calculate RSI
 			candleSlice := utils.MapValuesToSlice(candleMap)
 			rsiCalculations := internal.CalculateRSI(candleSlice, config.RSIPeriod)
 			var lastRSIValue float64
