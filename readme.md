@@ -11,3 +11,7 @@
 - Postgres
 - Redis ? 
 - Go
+
+### Resources:
+
+- John J. Murphy Technical Analysis Of The Financial Markets
