@@ -91,7 +91,7 @@ func main() {
 			// buy
 			if currentTrade == nil && lastRSIValue <= config.LowRSI {
 				fmt.Printf("would buy here v: %+v \n", v)
-				currentTrade = internal.NewTrade(v.ClosePrice)
+				currentTrade = internal.NewTrade(v.ClosePrice, v.Symbol)
 
 				err := db.InsertTrade(currentTrade)
 				if err != nil {
