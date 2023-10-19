@@ -44,10 +44,10 @@ func (p *Postgres) InsertCandle(candle *models.Candle) error {
 	// If count is zero, insert the new record
 	if count == 0 {
 		insertQuery := `
-				INSERT INTO candles (open_price, close_price, high_price, low_price, volume, start_time, symbol)
-				VALUES ($1, $2, $3, $4, $5, $6, $7)
+				INSERT INTO candles (open_price, close_price, high_price, low_price, volume, start_time, time_range, symbol)
+				VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 			`
-		_, err := p.dbCon.Exec(context.Background(), insertQuery, candle.OpenPrice, candle.ClosePrice, candle.HighPrice, candle.LowPrice, candle.Volume, candle.StartTime, candle.Symbol)
+		_, err := p.dbCon.Exec(context.Background(), insertQuery, candle.OpenPrice, candle.ClosePrice, candle.HighPrice, candle.LowPrice, candle.Volume, candle.StartTime, candle.TimeRange, candle.Symbol)
 		if err != nil {
 			return err
 		}

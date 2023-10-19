@@ -28,7 +28,7 @@ func main() {
 
 	go func() {
 		for {
-			err := service.HandleWebSocketConnection(websocketCandleChannel)
+			err := service.HandleWebSocketConnection(websocketCandleChannel, "1min")
 			if err != nil {
 				fmt.Printf("error connecting to websocket %s \n", err)
 			}
@@ -56,8 +56,10 @@ func main() {
 		}
 		// logging
 		if haveBought {
+			percentDiff := ((v.ClosePrice - boughtCandle.ClosePrice) / boughtCandle.ClosePrice) * 100
 			fmt.Printf("in a buy, RSI: %f, candle: %+v \n", boughtRSI, boughtCandle)
 			fmt.Printf("diff to current (curr-bought): %f \n", v.ClosePrice-boughtCandle.ClosePrice)
+			fmt.Printf("percent diff: %f \n", percentDiff)
 		}
 
 		// if we have warmed up

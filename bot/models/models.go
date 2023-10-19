@@ -8,4 +8,5 @@ type Candle struct {
 	Volume     float64
 	StartTime  int
 	Symbol     string
+	TimeRange  string
 }

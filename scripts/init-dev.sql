@@ -9,6 +9,7 @@ CREATE TABLE candles (
     volume DOUBLE PRECISION,
     start_time INTEGER,
     symbol TEXT,
+    time_range TEXT,
     inserted_at TIMESTAMPTZ DEFAULT NOW()
 );
 
