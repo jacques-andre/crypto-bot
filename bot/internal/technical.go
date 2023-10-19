@@ -2,7 +2,6 @@ package internal
 
 import (
 	"cryptobot/models"
-	"fmt"
 	"sort"
 
 	"github.com/cinar/indicator"
@@ -13,7 +12,6 @@ func CalculateRSI(candles []models.Candle, period int) []float64 {
 		return candles[j].StartTime > candles[i].StartTime
 	})
 	closePrices := make([]float64, 0)
-	fmt.Printf("itterating through candles... \n")
 	for _, v := range candles {
 		closePrices = append(closePrices, v.ClosePrice)
 	}
