@@ -74,6 +74,14 @@ func main() {
 			rsiCalculations := internal.CalculateRSI(candleSlice, config.RSIPeriod)
 			var lastRSIValue float64
 
+			// calc Ichimoku
+			conversionLine, baseLine, leadingSpanA, leadingSpanB, laggingLine := internal.IchimokuCloud(candleSlice)
+			fmt.Printf("conversion line %+v \n", conversionLine)
+			fmt.Printf("base line %+v \n", baseLine)
+			fmt.Printf("leading span a %+v \n", leadingSpanA)
+			fmt.Printf("leading span b %+v \n", leadingSpanB)
+			fmt.Printf("lagging line %+v \n", laggingLine)
+
 			// get last value from RSI
 			if len(rsiCalculations) >= 1 {
 				lastRSIValue = rsiCalculations[len(rsiCalculations)-1]
