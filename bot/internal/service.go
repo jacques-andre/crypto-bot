@@ -96,6 +96,7 @@ func (s *Service) HandleWebSocketConnection(ch chan<- models.Candle) error {
 		fmt.Printf("unable to create socket connection")
 	}
 	s.WebsocketConn = conn
+	// s.SubscribeToKucoinStream("/market/candles:BTC-USDT_4hour")
 	s.SubscribeToKucoinStream("/market/candles:BTC-USDT_1min")
 
 	for {
@@ -129,10 +130,16 @@ func (s *Service) HandleWebSocketConnection(ch chan<- models.Candle) error {
 			time := k[0]
 			open := k[1]
 			close := k[2]
+			high := k[3]
+			low := k[4]
+			volume := k[5]
 			candle := models.Candle{
 				StartTime:  utils.ByteArrayToInt(time.GetStringBytes()),
 				OpenPrice:  utils.ByteArrayToFloat64(open.GetStringBytes()),
 				ClosePrice: utils.ByteArrayToFloat64(close.GetStringBytes()),
+				HighPrice:  utils.ByteArrayToFloat64(high.GetStringBytes()),
+				LowPrice:   utils.ByteArrayToFloat64(low.GetStringBytes()),
+				Volume:     utils.ByteArrayToFloat64(volume.GetStringBytes()),
 				Symbol:     string(dataValue.Get("symbol").GetStringBytes()),
 			}
 			// send to channel
