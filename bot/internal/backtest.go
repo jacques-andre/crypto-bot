@@ -1,0 +1,45 @@
+package internal
+
+import (
+	"cryptobot/internal/config"
+	"cryptobot/models"
+	"errors"
+)
+
+type BackTester struct {
+	Candles []*models.Candle
+	Config  *config.Config
+}
+
+func NewBackTester(candles []*models.Candle, config *config.Config) *BackTester {
+	return &BackTester{
+		Candles: candles,
+		Config:  config,
+	}
+}
+
+func (b *BackTester) BackTestRSIStrategy(tech *Techinical, period int) (map[*models.Candle]*models.Trade, error) {
+	if len(b.Candles) < 20 {
+		return nil, errors.New("data set too small")
+	}
+	tech.Candles = b.Candles
+
+	trades := make(map[*models.Candle]*models.Trade)
+	rsi := tech.CalculateRSI(period)
+	inPosition := false
+	for i := period; i < len(b.Candles); i++ {
+		candle := b.Candles[i]
+		// Buy condition: RSI crosses below oversold threshold
+		if rsi[i] < b.Config.HighRSI && !inPosition {
+			trade := NewTrade(candle.ClosePrice, candle.Symbol)
+			trades[candle] = trade
+			inPosition = true
+		}
+		// Sell condition: RSI crosses above overbought threshold
+		if rsi[i] > b.Config.LowRSI && inPosition {
+			trades[candle].SellPrice = candle.ClosePrice
+			inPosition = false
+		}
+	}
+	return trades, nil
+}
