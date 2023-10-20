@@ -19,11 +19,11 @@ func NewBackTester(candles []models.Candle, config *config.Config) *BackTester {
 	}
 }
 
-func (b *BackTester) BackTestRSIStrategy(tech *Techinical, period int) (map[models.Candle]*models.Trade, error) {
+func (b *BackTester) BackTestRSIStrategy(period int) (map[models.Candle]*models.Trade, error) {
 	if len(b.Candles) < 20 {
 		return nil, errors.New("data set too small")
 	}
-	tech.Candles = b.Candles
+	tech := NewTechnical(b.Candles)
 
 	trades := make(map[models.Candle]*models.Trade)
 	rsi := tech.CalculateRSI(period)

@@ -20,9 +20,8 @@ func main() {
 	}
 	fmt.Printf("loaded %d candles \n", len(candles))
 
-	technical := bot.NewTechnical(candles)
 	backtest := bot.NewBackTester(candles, cfg)
-	tradeMap, err := backtest.BackTestRSIStrategy(technical, cfg.RSIPeriod)
+	tradeMap, err := backtest.BackTestRSIStrategy(cfg.RSIPeriod)
 	if err != nil {
 		fmt.Printf("unable to backtest rsi %s \n", err)
 	}
