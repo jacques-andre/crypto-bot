@@ -28,7 +28,9 @@ func (b *BackTester) BackTestRSIStrategy(period int) (map[models.Candle]*models.
 	trades := make(map[models.Candle]*models.Trade)
 	rsi := tech.CalculateRSI(period)
 	inPosition := false
-	for i := 0; i < len(b.Candles); i++ {
+	var currentTrade *models.Trade
+
+	for i := period; i < len(b.Candles); i++ {
 		fmt.Printf("i:%d, rsi:%f \n", i, rsi[i])
 		candle := b.Candles[i]
 		// Buy condition: RSI crosses below oversold threshold
@@ -36,11 +38,14 @@ func (b *BackTester) BackTestRSIStrategy(period int) (map[models.Candle]*models.
 			trade := NewTrade(candle.ClosePrice, candle.Symbol)
 			trades[candle] = trade
 			inPosition = true
+			currentTrade = trade
 		}
 		// Sell condition: RSI crosses above overbought threshold
 		if rsi[i] > b.Config.HighRSI && inPosition {
-			trades[candle].SellPrice = candle.ClosePrice
-			inPosition = false
+			if currentTrade != nil {
+				currentTrade.SellPrice = candle.ClosePrice
+				inPosition = false
+			}
 		}
 	}
 	return trades, nil
