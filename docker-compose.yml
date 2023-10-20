@@ -4,7 +4,8 @@ services:
   crypto-bot:
     container_name: crypto-bot
     build:
-      context: ./bot
+      context: ./crypto-bot
+      dockerfile: jobs/websocketclient/Dockerfile
     image: crypto-bot:latest
   postgres:
     image: postgres:latest

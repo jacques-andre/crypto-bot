@@ -1,8 +1,8 @@
 package internal
 
 import (
-	"cryptobot/internal/config"
 	"cryptobot/models"
+	"cryptobot/pkg/config"
 	"errors"
 )
 

@@ -2,8 +2,8 @@ package internal
 
 import (
 	"bytes"
-	"cryptobot/internal/config"
 	"cryptobot/models"
+	"cryptobot/pkg/config"
 	"cryptobot/utils"
 	"errors"
 	"fmt"

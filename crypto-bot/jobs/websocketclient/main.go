@@ -1,9 +1,9 @@
 package main
 
 import (
-	"cryptobot/internal"
-	"cryptobot/internal/config"
 	"cryptobot/models"
+	bot "cryptobot/pkg"
+	"cryptobot/pkg/config"
 	"cryptobot/utils"
 	"fmt"
 	"net/http"
@@ -17,10 +17,10 @@ func main() {
 	config := config.DefaultOptions()
 	client := http.DefaultClient
 	websocketCandleChannel := make(chan models.Candle)
-	service := internal.NewService(client, config)
+	service := bot.NewService(client, config)
 
 	// test attempt to connect to db
-	db, err := internal.ConnectToDB()
+	db, err := bot.ConnectToDB()
 	if err != nil {
 		fmt.Printf("unable to connect to db, error: %s \n", err)
 		panic("")
@@ -71,7 +71,7 @@ func main() {
 
 			// calculate RSI
 			candleSlice := utils.MapValuesToSlice(candleMap)
-			technical := internal.NewTechnical(candleSlice)
+			technical := bot.NewTechnical(candleSlice)
 			rsiCalculations := technical.CalculateRSI(config.RSIPeriod)
 			var lastRSIValue float64
 
@@ -84,7 +84,7 @@ func main() {
 			// buy
 			if currentTrade == nil && lastRSIValue <= config.LowRSI {
 				fmt.Printf("would buy here v: %+v \n", v)
-				currentTrade = internal.NewTrade(v.ClosePrice, v.Symbol)
+				currentTrade = bot.NewTrade(v.ClosePrice, v.Symbol)
 
 				err := db.InsertTrade(currentTrade)
 				if err != nil {
