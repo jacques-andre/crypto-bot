@@ -6,7 +6,7 @@ import (
 	"crypto-bot/bot/pkg/config"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"os"
 )
 
 func main() {
@@ -14,7 +14,7 @@ func main() {
 	fmt.Println("running backtest....")
 	cfg := config.DefaultOptions()
 
-	candles, err := LoadCandles("./data/candles.json")
+	candles, err := LoadCandles("./data/out.json")
 	if err != nil {
 		fmt.Printf("unable to load candles %s \n", err)
 	}
@@ -26,19 +26,26 @@ func main() {
 		fmt.Printf("unable to backtest rsi %s \n", err)
 	}
 	fmt.Printf("trademap len %d \n", len(tradeMap))
-	for k, v := range tradeMap {
-		fmt.Printf("k: %+v, v: %+v \n", k, v)
+	GetProfitOnTrades(tradeMap)
+}
+
+func GetProfitOnTrades(trades map[models.Candle]*models.Trade) {
+	for candle, trade := range trades {
+		profit := trade.BuyPrice - trade.SellPrice
+		percentDiff := ((trade.BuyPrice - trade.SellPrice) / trade.BuyPrice) * 100
+		fmt.Printf("buy-sell: %f \n", profit)
+		fmt.Printf("percent diff: %f \n", percentDiff)
+		fmt.Printf("Bought at: %+v trade: %+v \n", candle, trade)
 	}
 }
 
 func LoadCandles(path string) ([]models.Candle, error) {
 	// Read the JSON data from the file
-	jsonData, err := ioutil.ReadFile(path)
+	jsonData, err := os.ReadFile(path)
 	if err != nil {
 		fmt.Println("Error reading JSON file:", err)
 		return nil, err
 	}
-
 	type Data struct {
 		Data []models.Candle
 	}

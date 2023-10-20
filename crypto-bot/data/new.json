@@ -1,0 +1,2414 @@
+{
+  "data": [
+    {
+      "open_price": 29612.5,
+      "close_price": 29621.6,
+      "high_price": 29651.0,
+      "low_price": 29596.5,
+      "volume": 48.49404607,
+      "start_time": 1697839200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29581.5,
+      "close_price": 29612.4,
+      "high_price": 29640.3,
+      "low_price": 29575.6,
+      "volume": 67.3290758,
+      "start_time": 1697835600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29561.0,
+      "close_price": 29578.9,
+      "high_price": 29638.5,
+      "low_price": 29511.5,
+      "volume": 118.21935784,
+      "start_time": 1697832000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29484.8,
+      "close_price": 29560.9,
+      "high_price": 29565.9,
+      "low_price": 29403.2,
+      "volume": 112.47331207,
+      "start_time": 1697828400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29514.0,
+      "close_price": 29485.1,
+      "high_price": 29553.9,
+      "low_price": 29474.8,
+      "volume": 53.31207426,
+      "start_time": 1697824800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29492.5,
+      "close_price": 29513.9,
+      "high_price": 29524.0,
+      "low_price": 29320.0,
+      "volume": 152.44568925,
+      "start_time": 1697821200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29548.2,
+      "close_price": 29492.5,
+      "high_price": 29588.7,
+      "low_price": 29448.7,
+      "volume": 113.02467473,
+      "start_time": 1697817600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29583.9,
+      "close_price": 29548.1,
+      "high_price": 29599.8,
+      "low_price": 29484.7,
+      "volume": 105.91382972,
+      "start_time": 1697814000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29650.9,
+      "close_price": 29584.0,
+      "high_price": 29728.2,
+      "low_price": 29415.0,
+      "volume": 220.57890546,
+      "start_time": 1697810400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29510.1,
+      "close_price": 29650.9,
+      "high_price": 29663.4,
+      "low_price": 29458.1,
+      "volume": 139.76568896,
+      "start_time": 1697806800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29840.2,
+      "close_price": 29507.4,
+      "high_price": 29918.3,
+      "low_price": 29371.7,
+      "volume": 348.46052704,
+      "start_time": 1697803200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29849.3,
+      "close_price": 29840.1,
+      "high_price": 30031.8,
+      "low_price": 29800.0,
+      "volume": 274.08795776,
+      "start_time": 1697799600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29798.3,
+      "close_price": 29850.9,
+      "high_price": 30243.4,
+      "low_price": 29770.8,
+      "volume": 718.37001867,
+      "start_time": 1697796000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29731.4,
+      "close_price": 29798.2,
+      "high_price": 29831.8,
+      "low_price": 29655.3,
+      "volume": 271.23459062,
+      "start_time": 1697792400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29240.8,
+      "close_price": 29731.3,
+      "high_price": 29848.0,
+      "low_price": 29233.9,
+      "volume": 527.92569782,
+      "start_time": 1697788800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29282.7,
+      "close_price": 29240.8,
+      "high_price": 29410.8,
+      "low_price": 29218.9,
+      "volume": 202.43760366,
+      "start_time": 1697785200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29221.5,
+      "close_price": 29282.8,
+      "high_price": 29282.8,
+      "low_price": 29178.8,
+      "volume": 104.28760135,
+      "start_time": 1697781600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29322.5,
+      "close_price": 29221.5,
+      "high_price": 29345.6,
+      "low_price": 29125.0,
+      "volume": 68.81123849,
+      "start_time": 1697778000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 29238.0,
+      "close_price": 29318.3,
+      "high_price": 29353.9,
+      "low_price": 29177.6,
+      "volume": 130.53524081,
+      "start_time": 1697774400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28979.6,
+      "close_price": 29237.6,
+      "high_price": 29411.7,
+      "low_price": 28919.2,
+      "volume": 348.62978679,
+      "start_time": 1697770800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28655.9,
+      "close_price": 28977.2,
+      "high_price": 29110.9,
+      "low_price": 28640.4,
+      "volume": 340.52455395,
+      "start_time": 1697767200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28640.7,
+      "close_price": 28655.8,
+      "high_price": 28658.6,
+      "low_price": 28579.2,
+      "volume": 48.55087428,
+      "start_time": 1697763600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28715.1,
+      "close_price": 28640.7,
+      "high_price": 28769.3,
+      "low_price": 28636.1,
+      "volume": 62.16990896,
+      "start_time": 1697760000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28649.9,
+      "close_price": 28715.1,
+      "high_price": 28715.7,
+      "low_price": 28630.1,
+      "volume": 46.67734686,
+      "start_time": 1697756400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28610.5,
+      "close_price": 28649.9,
+      "high_price": 28700.0,
+      "low_price": 28596.3,
+      "volume": 76.41921771,
+      "start_time": 1697752800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28715.0,
+      "close_price": 28610.5,
+      "high_price": 28737.6,
+      "low_price": 28609.1,
+      "volume": 99.99636786,
+      "start_time": 1697749200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28753.0,
+      "close_price": 28715.0,
+      "high_price": 28872.8,
+      "low_price": 28683.7,
+      "volume": 195.03176982,
+      "start_time": 1697745600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28648.6,
+      "close_price": 28753.0,
+      "high_price": 28764.2,
+      "low_price": 28646.9,
+      "volume": 104.26082177,
+      "start_time": 1697742000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28547.7,
+      "close_price": 28649.1,
+      "high_price": 28690.1,
+      "low_price": 28525.8,
+      "volume": 103.64799383,
+      "start_time": 1697738400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28620.3,
+      "close_price": 28547.6,
+      "high_price": 28694.7,
+      "low_price": 28458.0,
+      "volume": 193.31223739,
+      "start_time": 1697734800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28678.7,
+      "close_price": 28620.3,
+      "high_price": 28949.0,
+      "low_price": 28607.6,
+      "volume": 358.79736049,
+      "start_time": 1697731200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28683.5,
+      "close_price": 28678.7,
+      "high_price": 28812.9,
+      "low_price": 28573.1,
+      "volume": 304.83940623,
+      "start_time": 1697727600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28481.5,
+      "close_price": 28680.9,
+      "high_price": 28750.0,
+      "low_price": 28445.1,
+      "volume": 269.89141362,
+      "start_time": 1697724000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28479.4,
+      "close_price": 28481.5,
+      "high_price": 28584.9,
+      "low_price": 28436.1,
+      "volume": 120.37210891,
+      "start_time": 1697720400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28448.4,
+      "close_price": 28479.4,
+      "high_price": 28571.0,
+      "low_price": 28423.0,
+      "volume": 173.73913957,
+      "start_time": 1697716800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28475.9,
+      "close_price": 28448.4,
+      "high_price": 28493.5,
+      "low_price": 28402.3,
+      "volume": 60.98584757,
+      "start_time": 1697713200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28399.9,
+      "close_price": 28475.9,
+      "high_price": 28510.9,
+      "low_price": 28376.0,
+      "volume": 179.5325861,
+      "start_time": 1697709600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28326.2,
+      "close_price": 28399.8,
+      "high_price": 28410.0,
+      "low_price": 28280.3,
+      "volume": 87.7596186,
+      "start_time": 1697706000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28332.2,
+      "close_price": 28326.2,
+      "high_price": 28376.0,
+      "low_price": 28305.0,
+      "volume": 65.38310659,
+      "start_time": 1697702400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28287.3,
+      "close_price": 28332.1,
+      "high_price": 28338.5,
+      "low_price": 28241.8,
+      "volume": 109.19442337,
+      "start_time": 1697698800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28309.6,
+      "close_price": 28287.3,
+      "high_price": 28322.8,
+      "low_price": 28278.2,
+      "volume": 38.1221713,
+      "start_time": 1697695200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28283.9,
+      "close_price": 28309.5,
+      "high_price": 28344.1,
+      "low_price": 28274.7,
+      "volume": 44.06983552,
+      "start_time": 1697691600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28258.1,
+      "close_price": 28284.0,
+      "high_price": 28285.9,
+      "low_price": 28230.2,
+      "volume": 30.12652556,
+      "start_time": 1697688000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28209.0,
+      "close_price": 28254.9,
+      "high_price": 28261.2,
+      "low_price": 28198.5,
+      "volume": 30.80124661,
+      "start_time": 1697684400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28240.5,
+      "close_price": 28207.5,
+      "high_price": 28267.0,
+      "low_price": 28172.6,
+      "volume": 79.66480636,
+      "start_time": 1697680800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28389.1,
+      "close_price": 28240.5,
+      "high_price": 28415.9,
+      "low_price": 28109.8,
+      "volume": 175.83753513,
+      "start_time": 1697677200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28321.1,
+      "close_price": 28389.1,
+      "high_price": 28393.0,
+      "low_price": 28288.1,
+      "volume": 104.69360601,
+      "start_time": 1697673600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28342.5,
+      "close_price": 28321.0,
+      "high_price": 28370.9,
+      "low_price": 28304.0,
+      "volume": 37.3305222,
+      "start_time": 1697670000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28267.2,
+      "close_price": 28342.6,
+      "high_price": 28342.6,
+      "low_price": 28247.6,
+      "volume": 43.22035984,
+      "start_time": 1697666400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28252.0,
+      "close_price": 28267.2,
+      "high_price": 28282.0,
+      "low_price": 28214.7,
+      "volume": 49.92913235,
+      "start_time": 1697662800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28250.1,
+      "close_price": 28251.9,
+      "high_price": 28304.8,
+      "low_price": 28193.7,
+      "volume": 116.79989234,
+      "start_time": 1697659200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28295.1,
+      "close_price": 28250.1,
+      "high_price": 28340.9,
+      "low_price": 28243.0,
+      "volume": 77.33987435,
+      "start_time": 1697655600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28333.0,
+      "close_price": 28295.0,
+      "high_price": 28362.9,
+      "low_price": 28275.1,
+      "volume": 71.57718393,
+      "start_time": 1697652000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28350.1,
+      "close_price": 28333.0,
+      "high_price": 28431.0,
+      "low_price": 28332.9,
+      "volume": 85.97046474,
+      "start_time": 1697648400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28244.3,
+      "close_price": 28350.1,
+      "high_price": 28397.2,
+      "low_price": 28228.8,
+      "volume": 153.49935799,
+      "start_time": 1697644800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28192.8,
+      "close_price": 28244.3,
+      "high_price": 28285.6,
+      "low_price": 28159.9,
+      "volume": 93.91745603,
+      "start_time": 1697641200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28326.3,
+      "close_price": 28192.7,
+      "high_price": 28361.8,
+      "low_price": 28147.5,
+      "volume": 167.12119416,
+      "start_time": 1697637600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28330.0,
+      "close_price": 28326.4,
+      "high_price": 28382.5,
+      "low_price": 28262.6,
+      "volume": 119.44445564,
+      "start_time": 1697634000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28345.8,
+      "close_price": 28330.0,
+      "high_price": 28404.6,
+      "low_price": 28284.3,
+      "volume": 89.9338336,
+      "start_time": 1697630400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28372.7,
+      "close_price": 28345.7,
+      "high_price": 28400.1,
+      "low_price": 28333.6,
+      "volume": 62.30247293,
+      "start_time": 1697626800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28264.5,
+      "close_price": 28372.8,
+      "high_price": 28417.6,
+      "low_price": 28258.4,
+      "volume": 109.6858031,
+      "start_time": 1697623200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28558.0,
+      "close_price": 28264.5,
+      "high_price": 28594.9,
+      "low_price": 28244.4,
+      "volume": 116.01189064,
+      "start_time": 1697619600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28493.6,
+      "close_price": 28557.9,
+      "high_price": 28558.0,
+      "low_price": 28468.5,
+      "volume": 78.61590904,
+      "start_time": 1697616000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28675.0,
+      "close_price": 28493.6,
+      "high_price": 28675.1,
+      "low_price": 28482.0,
+      "volume": 172.07908514,
+      "start_time": 1697612400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28696.5,
+      "close_price": 28675.0,
+      "high_price": 28740.5,
+      "low_price": 28623.3,
+      "volume": 75.63620282,
+      "start_time": 1697608800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28730.9,
+      "close_price": 28695.0,
+      "high_price": 28858.7,
+      "low_price": 28643.0,
+      "volume": 248.48374474,
+      "start_time": 1697605200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28513.2,
+      "close_price": 28729.2,
+      "high_price": 28975.4,
+      "low_price": 28448.6,
+      "volume": 263.66917371,
+      "start_time": 1697601600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28470.3,
+      "close_price": 28513.1,
+      "high_price": 28515.5,
+      "low_price": 28443.5,
+      "volume": 37.3021554,
+      "start_time": 1697598000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28356.6,
+      "close_price": 28470.2,
+      "high_price": 28508.0,
+      "low_price": 28356.6,
+      "volume": 63.16072598,
+      "start_time": 1697594400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28375.6,
+      "close_price": 28355.8,
+      "high_price": 28420.1,
+      "low_price": 28329.0,
+      "volume": 37.32203027,
+      "start_time": 1697590800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28396.3,
+      "close_price": 28375.6,
+      "high_price": 28438.1,
+      "low_price": 28329.2,
+      "volume": 43.4733226,
+      "start_time": 1697587200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28418.5,
+      "close_price": 28396.2,
+      "high_price": 28444.6,
+      "low_price": 28391.2,
+      "volume": 19.90666541,
+      "start_time": 1697583600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28488.5,
+      "close_price": 28418.5,
+      "high_price": 28488.5,
+      "low_price": 28376.3,
+      "volume": 46.98987577,
+      "start_time": 1697580000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28445.0,
+      "close_price": 28488.6,
+      "high_price": 28556.6,
+      "low_price": 28411.0,
+      "volume": 56.68848975,
+      "start_time": 1697576400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28514.0,
+      "close_price": 28445.3,
+      "high_price": 28537.0,
+      "low_price": 28445.3,
+      "volume": 92.97516637,
+      "start_time": 1697572800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28351.0,
+      "close_price": 28513.9,
+      "high_price": 28514.0,
+      "low_price": 28346.6,
+      "volume": 96.60794545,
+      "start_time": 1697569200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28427.5,
+      "close_price": 28351.2,
+      "high_price": 28485.7,
+      "low_price": 28310.6,
+      "volume": 92.98129911,
+      "start_time": 1697565600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28584.4,
+      "close_price": 28427.5,
+      "high_price": 28601.9,
+      "low_price": 28360.7,
+      "volume": 142.55773751,
+      "start_time": 1697562000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28462.9,
+      "close_price": 28584.2,
+      "high_price": 28599.7,
+      "low_price": 28432.0,
+      "volume": 74.35918464,
+      "start_time": 1697558400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28464.9,
+      "close_price": 28462.9,
+      "high_price": 28574.4,
+      "low_price": 28435.6,
+      "volume": 120.94451936,
+      "start_time": 1697554800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28296.2,
+      "close_price": 28464.9,
+      "high_price": 28501.2,
+      "low_price": 28277.6,
+      "volume": 133.39520235,
+      "start_time": 1697551200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28216.2,
+      "close_price": 28296.2,
+      "high_price": 28392.8,
+      "low_price": 28138.2,
+      "volume": 168.83533017,
+      "start_time": 1697547600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28425.5,
+      "close_price": 28220.1,
+      "high_price": 28469.0,
+      "low_price": 28131.5,
+      "volume": 220.05664711,
+      "start_time": 1697544000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28507.2,
+      "close_price": 28425.4,
+      "high_price": 28528.2,
+      "low_price": 28420.4,
+      "volume": 48.80190566,
+      "start_time": 1697540400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28444.0,
+      "close_price": 28507.3,
+      "high_price": 28614.4,
+      "low_price": 28412.0,
+      "volume": 97.61934539,
+      "start_time": 1697536800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28440.4,
+      "close_price": 28444.0,
+      "high_price": 28475.4,
+      "low_price": 28363.5,
+      "volume": 49.86589001,
+      "start_time": 1697533200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28422.9,
+      "close_price": 28440.3,
+      "high_price": 28518.0,
+      "low_price": 28356.6,
+      "volume": 147.30282327,
+      "start_time": 1697529600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28228.4,
+      "close_price": 28419.7,
+      "high_price": 28465.9,
+      "low_price": 28206.6,
+      "volume": 107.69992239,
+      "start_time": 1697526000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28220.6,
+      "close_price": 28228.3,
+      "high_price": 28238.0,
+      "low_price": 28122.7,
+      "volume": 59.36059696,
+      "start_time": 1697522400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28188.6,
+      "close_price": 28220.5,
+      "high_price": 28228.9,
+      "low_price": 28148.4,
+      "volume": 41.47631631,
+      "start_time": 1697518800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28269.5,
+      "close_price": 28188.6,
+      "high_price": 28269.5,
+      "low_price": 28072.2,
+      "volume": 105.13737071,
+      "start_time": 1697515200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28370.0,
+      "close_price": 28268.7,
+      "high_price": 28371.1,
+      "low_price": 28253.6,
+      "volume": 36.94568301,
+      "start_time": 1697511600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28350.7,
+      "close_price": 28369.9,
+      "high_price": 28387.7,
+      "low_price": 28294.7,
+      "volume": 93.84277542,
+      "start_time": 1697508000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28277.7,
+      "close_price": 28350.6,
+      "high_price": 28417.8,
+      "low_price": 28271.3,
+      "volume": 58.34741287,
+      "start_time": 1697504400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28501.1,
+      "close_price": 28277.7,
+      "high_price": 28545.0,
+      "low_price": 28236.1,
+      "volume": 124.03885946,
+      "start_time": 1697500800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28507.8,
+      "close_price": 28501.0,
+      "high_price": 28548.1,
+      "low_price": 28439.6,
+      "volume": 52.49763497,
+      "start_time": 1697497200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28423.7,
+      "close_price": 28507.7,
+      "high_price": 28563.6,
+      "low_price": 28381.2,
+      "volume": 54.86104792,
+      "start_time": 1697493600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28404.1,
+      "close_price": 28423.7,
+      "high_price": 28450.0,
+      "low_price": 28233.8,
+      "volume": 114.88832984,
+      "start_time": 1697490000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28463.3,
+      "close_price": 28402.5,
+      "high_price": 28640.9,
+      "low_price": 28320.6,
+      "volume": 127.57100457,
+      "start_time": 1697486400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28556.3,
+      "close_price": 28461.7,
+      "high_price": 28804.0,
+      "low_price": 28398.5,
+      "volume": 159.91289048,
+      "start_time": 1697482800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28232.1,
+      "close_price": 28548.9,
+      "high_price": 28594.2,
+      "low_price": 28231.5,
+      "volume": 284.79555926,
+      "start_time": 1697479200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28088.6,
+      "close_price": 28232.1,
+      "high_price": 28243.5,
+      "low_price": 28087.3,
+      "volume": 125.29500271,
+      "start_time": 1697475600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28062.3,
+      "close_price": 28087.3,
+      "high_price": 28180.8,
+      "low_price": 28062.2,
+      "volume": 104.53998427,
+      "start_time": 1697472000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 28190.3,
+      "close_price": 28062.3,
+      "high_price": 28213.4,
+      "low_price": 28025.9,
+      "volume": 235.87984601,
+      "start_time": 1697468400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27998.6,
+      "close_price": 28190.3,
+      "high_price": 28382.0,
+      "low_price": 27882.2,
+      "volume": 505.75035992,
+      "start_time": 1697464800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27884.5,
+      "close_price": 27998.6,
+      "high_price": 30100.0,
+      "low_price": 27745.0,
+      "volume": 2144.50214367,
+      "start_time": 1697461200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27749.0,
+      "close_price": 27884.5,
+      "high_price": 27884.5,
+      "low_price": 27708.2,
+      "volume": 105.65796473,
+      "start_time": 1697457600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27769.7,
+      "close_price": 27749.0,
+      "high_price": 27771.3,
+      "low_price": 27676.1,
+      "volume": 43.68709601,
+      "start_time": 1697454000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27767.1,
+      "close_price": 27769.7,
+      "high_price": 27785.2,
+      "low_price": 27694.6,
+      "volume": 54.72149563,
+      "start_time": 1697450400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27808.9,
+      "close_price": 27767.0,
+      "high_price": 27811.5,
+      "low_price": 27643.4,
+      "volume": 125.91233913,
+      "start_time": 1697446800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27848.4,
+      "close_price": 27808.9,
+      "high_price": 27902.0,
+      "low_price": 27808.7,
+      "volume": 79.89717346,
+      "start_time": 1697443200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27812.2,
+      "close_price": 27848.4,
+      "high_price": 27921.0,
+      "low_price": 27807.7,
+      "volume": 86.68294974,
+      "start_time": 1697439600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27916.1,
+      "close_price": 27812.3,
+      "high_price": 27969.9,
+      "low_price": 27787.2,
+      "volume": 166.08783005,
+      "start_time": 1697436000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27251.1,
+      "close_price": 27916.1,
+      "high_price": 27977.6,
+      "low_price": 27251.1,
+      "volume": 664.59976402,
+      "start_time": 1697432400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27237.3,
+      "close_price": 27251.1,
+      "high_price": 27275.3,
+      "low_price": 27193.1,
+      "volume": 23.96322698,
+      "start_time": 1697428800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27189.8,
+      "close_price": 27237.4,
+      "high_price": 27237.4,
+      "low_price": 27161.8,
+      "volume": 25.97849697,
+      "start_time": 1697425200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27195.0,
+      "close_price": 27189.8,
+      "high_price": 27284.8,
+      "low_price": 27177.8,
+      "volume": 35.54047865,
+      "start_time": 1697421600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27142.9,
+      "close_price": 27194.9,
+      "high_price": 27279.5,
+      "low_price": 27142.9,
+      "volume": 74.05193703,
+      "start_time": 1697418000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27153.9,
+      "close_price": 27142.9,
+      "high_price": 27190.5,
+      "low_price": 27114.9,
+      "volume": 57.39989833,
+      "start_time": 1697414400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27104.0,
+      "close_price": 27153.9,
+      "high_price": 27153.9,
+      "low_price": 27034.9,
+      "volume": 103.05038091,
+      "start_time": 1697410800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27180.4,
+      "close_price": 27104.0,
+      "high_price": 27291.9,
+      "low_price": 27074.9,
+      "volume": 123.15322079,
+      "start_time": 1697407200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27204.1,
+      "close_price": 27180.4,
+      "high_price": 27224.2,
+      "low_price": 27086.1,
+      "volume": 69.95939407,
+      "start_time": 1697403600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27044.0,
+      "close_price": 27204.1,
+      "high_price": 27256.0,
+      "low_price": 27018.7,
+      "volume": 223.33093336,
+      "start_time": 1697400000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27054.9,
+      "close_price": 27044.0,
+      "high_price": 27078.2,
+      "low_price": 26987.0,
+      "volume": 38.87337732,
+      "start_time": 1697396400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26983.8,
+      "close_price": 27054.8,
+      "high_price": 27063.4,
+      "low_price": 26959.4,
+      "volume": 40.0089613,
+      "start_time": 1697392800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26926.6,
+      "close_price": 26983.8,
+      "high_price": 27022.3,
+      "low_price": 26922.2,
+      "volume": 55.25727159,
+      "start_time": 1697389200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26900.5,
+      "close_price": 26926.6,
+      "high_price": 26927.0,
+      "low_price": 26896.2,
+      "volume": 24.08567679,
+      "start_time": 1697385600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26877.5,
+      "close_price": 26900.5,
+      "high_price": 26905.3,
+      "low_price": 26858.1,
+      "volume": 29.48148444,
+      "start_time": 1697382000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26858.0,
+      "close_price": 26877.5,
+      "high_price": 26918.2,
+      "low_price": 26855.9,
+      "volume": 40.23878692,
+      "start_time": 1697378400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26841.0,
+      "close_price": 26858.0,
+      "high_price": 26962.0,
+      "low_price": 26807.6,
+      "volume": 93.18354515,
+      "start_time": 1697374800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26856.3,
+      "close_price": 26841.1,
+      "high_price": 26856.3,
+      "low_price": 26830.0,
+      "volume": 19.414505,
+      "start_time": 1697371200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26896.5,
+      "close_price": 26856.3,
+      "high_price": 26896.5,
+      "low_price": 26845.5,
+      "volume": 28.81079561,
+      "start_time": 1697367600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26900.9,
+      "close_price": 26896.5,
+      "high_price": 26900.9,
+      "low_price": 26893.0,
+      "volume": 11.81146321,
+      "start_time": 1697364000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26905.3,
+      "close_price": 26900.9,
+      "high_price": 26917.7,
+      "low_price": 26897.1,
+      "volume": 19.28088986,
+      "start_time": 1697360400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26882.1,
+      "close_price": 26905.3,
+      "high_price": 26909.5,
+      "low_price": 26882.1,
+      "volume": 23.41727251,
+      "start_time": 1697356800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26876.6,
+      "close_price": 26882.1,
+      "high_price": 26882.1,
+      "low_price": 26872.3,
+      "volume": 21.70143412,
+      "start_time": 1697353200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26882.1,
+      "close_price": 26876.6,
+      "high_price": 26882.1,
+      "low_price": 26876.3,
+      "volume": 10.92740762,
+      "start_time": 1697349600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26882.3,
+      "close_price": 26882.1,
+      "high_price": 26886.4,
+      "low_price": 26881.5,
+      "volume": 6.74817517,
+      "start_time": 1697346000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26881.2,
+      "close_price": 26882.3,
+      "high_price": 26887.7,
+      "low_price": 26875.8,
+      "volume": 9.54179355,
+      "start_time": 1697342400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26882.4,
+      "close_price": 26881.2,
+      "high_price": 26905.5,
+      "low_price": 26879.4,
+      "volume": 11.2654808,
+      "start_time": 1697338800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26891.2,
+      "close_price": 26882.5,
+      "high_price": 26902.9,
+      "low_price": 26872.5,
+      "volume": 15.73339169,
+      "start_time": 1697335200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26847.2,
+      "close_price": 26891.1,
+      "high_price": 26906.7,
+      "low_price": 26847.1,
+      "volume": 51.27712595,
+      "start_time": 1697331600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26856.2,
+      "close_price": 26847.2,
+      "high_price": 26856.2,
+      "low_price": 26817.1,
+      "volume": 14.15152502,
+      "start_time": 1697328000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26850.2,
+      "close_price": 26856.2,
+      "high_price": 26866.8,
+      "low_price": 26850.1,
+      "volume": 10.98061124,
+      "start_time": 1697324400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26822.7,
+      "close_price": 26850.2,
+      "high_price": 26851.9,
+      "low_price": 26822.6,
+      "volume": 22.57455156,
+      "start_time": 1697320800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26843.4,
+      "close_price": 26822.7,
+      "high_price": 26881.8,
+      "low_price": 26801.0,
+      "volume": 73.6189664,
+      "start_time": 1697317200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26863.7,
+      "close_price": 26843.4,
+      "high_price": 26863.7,
+      "low_price": 26821.9,
+      "volume": 45.95549603,
+      "start_time": 1697313600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26869.7,
+      "close_price": 26863.7,
+      "high_price": 26880.8,
+      "low_price": 26852.3,
+      "volume": 32.47893666,
+      "start_time": 1697310000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26890.4,
+      "close_price": 26869.7,
+      "high_price": 26890.4,
+      "low_price": 26869.6,
+      "volume": 25.99794151,
+      "start_time": 1697306400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26927.6,
+      "close_price": 26890.4,
+      "high_price": 26927.7,
+      "low_price": 26889.0,
+      "volume": 33.20592342,
+      "start_time": 1697302800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26940.2,
+      "close_price": 26927.7,
+      "high_price": 26950.7,
+      "low_price": 26905.0,
+      "volume": 32.11840241,
+      "start_time": 1697299200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26882.6,
+      "close_price": 26940.2,
+      "high_price": 26942.4,
+      "low_price": 26879.7,
+      "volume": 42.64129311,
+      "start_time": 1697295600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26905.2,
+      "close_price": 26882.6,
+      "high_price": 26908.3,
+      "low_price": 26872.6,
+      "volume": 35.10210958,
+      "start_time": 1697292000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26891.6,
+      "close_price": 26905.2,
+      "high_price": 26910.5,
+      "low_price": 26880.5,
+      "volume": 31.82383196,
+      "start_time": 1697288400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26869.0,
+      "close_price": 26891.6,
+      "high_price": 26894.6,
+      "low_price": 26852.2,
+      "volume": 33.65515108,
+      "start_time": 1697284800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26878.2,
+      "close_price": 26868.9,
+      "high_price": 26878.2,
+      "low_price": 26852.0,
+      "volume": 30.34902818,
+      "start_time": 1697281200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26876.9,
+      "close_price": 26878.2,
+      "high_price": 26899.9,
+      "low_price": 26869.0,
+      "volume": 24.23754872,
+      "start_time": 1697277600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26866.2,
+      "close_price": 26876.9,
+      "high_price": 26881.7,
+      "low_price": 26866.2,
+      "volume": 16.66674658,
+      "start_time": 1697274000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26866.9,
+      "close_price": 26866.2,
+      "high_price": 26883.8,
+      "low_price": 26851.3,
+      "volume": 25.53587098,
+      "start_time": 1697270400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26862.7,
+      "close_price": 26866.9,
+      "high_price": 26872.7,
+      "low_price": 26844.6,
+      "volume": 47.53905349,
+      "start_time": 1697266800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26887.8,
+      "close_price": 26862.6,
+      "high_price": 26897.6,
+      "low_price": 26855.4,
+      "volume": 27.3175964,
+      "start_time": 1697263200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26907.3,
+      "close_price": 26887.7,
+      "high_price": 26936.9,
+      "low_price": 26885.8,
+      "volume": 17.26138166,
+      "start_time": 1697259600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26930.3,
+      "close_price": 26907.3,
+      "high_price": 26933.1,
+      "low_price": 26905.6,
+      "volume": 11.49579271,
+      "start_time": 1697256000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26907.2,
+      "close_price": 26930.4,
+      "high_price": 26988.9,
+      "low_price": 26907.1,
+      "volume": 46.83990519,
+      "start_time": 1697252400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26914.6,
+      "close_price": 26907.2,
+      "high_price": 26931.9,
+      "low_price": 26894.1,
+      "volume": 20.30872283,
+      "start_time": 1697248800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26893.9,
+      "close_price": 26914.6,
+      "high_price": 26927.5,
+      "low_price": 26846.8,
+      "volume": 29.49272598,
+      "start_time": 1697245200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26862.5,
+      "close_price": 26894.0,
+      "high_price": 26900.4,
+      "low_price": 26853.6,
+      "volume": 38.4437927,
+      "start_time": 1697241600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26829.6,
+      "close_price": 26862.5,
+      "high_price": 26862.5,
+      "low_price": 26765.8,
+      "volume": 100.96895196,
+      "start_time": 1697238000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27018.7,
+      "close_price": 26830.8,
+      "high_price": 27075.7,
+      "low_price": 26759.4,
+      "volume": 240.17992854,
+      "start_time": 1697234400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26986.3,
+      "close_price": 27018.7,
+      "high_price": 27126.9,
+      "low_price": 26845.8,
+      "volume": 250.10124337,
+      "start_time": 1697230800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26778.3,
+      "close_price": 26986.3,
+      "high_price": 27067.0,
+      "low_price": 26748.7,
+      "volume": 267.89735944,
+      "start_time": 1697227200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26746.6,
+      "close_price": 26778.3,
+      "high_price": 26780.2,
+      "low_price": 26725.0,
+      "volume": 40.64329158,
+      "start_time": 1697223600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26769.2,
+      "close_price": 26746.6,
+      "high_price": 26784.1,
+      "low_price": 26731.8,
+      "volume": 37.3069953,
+      "start_time": 1697220000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26794.6,
+      "close_price": 26769.2,
+      "high_price": 26799.2,
+      "low_price": 26685.9,
+      "volume": 73.61337173,
+      "start_time": 1697216400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26706.0,
+      "close_price": 26793.9,
+      "high_price": 26806.7,
+      "low_price": 26700.3,
+      "volume": 74.76721134,
+      "start_time": 1697212800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26756.2,
+      "close_price": 26706.7,
+      "high_price": 26781.3,
+      "low_price": 26686.0,
+      "volume": 88.01590591,
+      "start_time": 1697209200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26854.8,
+      "close_price": 26756.2,
+      "high_price": 26854.8,
+      "low_price": 26742.9,
+      "volume": 92.52715947,
+      "start_time": 1697205600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26933.6,
+      "close_price": 26855.0,
+      "high_price": 26971.0,
+      "low_price": 26836.2,
+      "volume": 131.85850078,
+      "start_time": 1697202000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26821.1,
+      "close_price": 26932.1,
+      "high_price": 26936.9,
+      "low_price": 26766.7,
+      "volume": 81.58069209,
+      "start_time": 1697198400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26776.4,
+      "close_price": 26821.1,
+      "high_price": 26853.0,
+      "low_price": 26776.4,
+      "volume": 35.19938939,
+      "start_time": 1697194800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26737.9,
+      "close_price": 26776.4,
+      "high_price": 26789.2,
+      "low_price": 26737.9,
+      "volume": 50.21818089,
+      "start_time": 1697191200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26798.2,
+      "close_price": 26737.9,
+      "high_price": 26821.8,
+      "low_price": 26737.8,
+      "volume": 51.61567353,
+      "start_time": 1697187600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26871.1,
+      "close_price": 26798.2,
+      "high_price": 26902.0,
+      "low_price": 26794.0,
+      "volume": 58.1549395,
+      "start_time": 1697184000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26805.9,
+      "close_price": 26872.6,
+      "high_price": 26936.7,
+      "low_price": 26805.9,
+      "volume": 56.06934972,
+      "start_time": 1697180400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26820.7,
+      "close_price": 26805.8,
+      "high_price": 26855.3,
+      "low_price": 26802.5,
+      "volume": 21.00509739,
+      "start_time": 1697176800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26802.9,
+      "close_price": 26820.6,
+      "high_price": 26823.4,
+      "low_price": 26783.7,
+      "volume": 19.34545432,
+      "start_time": 1697173200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26781.4,
+      "close_price": 26802.8,
+      "high_price": 26804.8,
+      "low_price": 26776.0,
+      "volume": 17.26511187,
+      "start_time": 1697169600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26806.6,
+      "close_price": 26781.4,
+      "high_price": 26828.5,
+      "low_price": 26770.1,
+      "volume": 22.05503571,
+      "start_time": 1697166000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26794.8,
+      "close_price": 26806.6,
+      "high_price": 26807.3,
+      "low_price": 26789.5,
+      "volume": 17.45912051,
+      "start_time": 1697162400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26827.8,
+      "close_price": 26793.1,
+      "high_price": 26874.0,
+      "low_price": 26793.1,
+      "volume": 23.22684797,
+      "start_time": 1697158800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26760.6,
+      "close_price": 26826.2,
+      "high_price": 26856.9,
+      "low_price": 26749.6,
+      "volume": 76.0146071,
+      "start_time": 1697155200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26752.2,
+      "close_price": 26760.6,
+      "high_price": 26764.6,
+      "low_price": 26702.7,
+      "volume": 37.69949947,
+      "start_time": 1697151600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26759.6,
+      "close_price": 26752.2,
+      "high_price": 26771.8,
+      "low_price": 26729.6,
+      "volume": 28.53880173,
+      "start_time": 1697148000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26744.9,
+      "close_price": 26759.5,
+      "high_price": 26762.4,
+      "low_price": 26711.5,
+      "volume": 68.42524938,
+      "start_time": 1697144400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26714.8,
+      "close_price": 26745.1,
+      "high_price": 26755.0,
+      "low_price": 26709.7,
+      "volume": 57.9162146,
+      "start_time": 1697140800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26658.2,
+      "close_price": 26714.8,
+      "high_price": 26736.6,
+      "low_price": 26629.1,
+      "volume": 42.4844334,
+      "start_time": 1697137200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26644.0,
+      "close_price": 26658.2,
+      "high_price": 26726.0,
+      "low_price": 26596.9,
+      "volume": 76.31930789,
+      "start_time": 1697133600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26672.9,
+      "close_price": 26644.0,
+      "high_price": 26690.3,
+      "low_price": 26556.3,
+      "volume": 170.23724142,
+      "start_time": 1697130000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26676.8,
+      "close_price": 26672.1,
+      "high_price": 26799.7,
+      "low_price": 26567.2,
+      "volume": 209.05997106,
+      "start_time": 1697126400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26702.0,
+      "close_price": 26675.6,
+      "high_price": 26725.0,
+      "low_price": 26617.3,
+      "volume": 189.34018675,
+      "start_time": 1697122800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26761.0,
+      "close_price": 26701.9,
+      "high_price": 26772.2,
+      "low_price": 26632.0,
+      "volume": 82.03187182,
+      "start_time": 1697119200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26830.0,
+      "close_price": 26760.9,
+      "high_price": 26862.4,
+      "low_price": 26685.3,
+      "volume": 92.18731967,
+      "start_time": 1697115600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26839.6,
+      "close_price": 26830.0,
+      "high_price": 26854.1,
+      "low_price": 26754.6,
+      "volume": 116.13260389,
+      "start_time": 1697112000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26754.8,
+      "close_price": 26839.5,
+      "high_price": 26864.0,
+      "low_price": 26724.6,
+      "volume": 47.96184074,
+      "start_time": 1697108400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26744.3,
+      "close_price": 26754.7,
+      "high_price": 26781.1,
+      "low_price": 26728.1,
+      "volume": 48.4475106,
+      "start_time": 1697104800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26801.4,
+      "close_price": 26739.3,
+      "high_price": 26821.7,
+      "low_price": 26662.2,
+      "volume": 151.37416887,
+      "start_time": 1697101200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26809.4,
+      "close_price": 26801.5,
+      "high_price": 26819.7,
+      "low_price": 26769.2,
+      "volume": 65.27924654,
+      "start_time": 1697097600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26868.0,
+      "close_price": 26809.4,
+      "high_price": 26875.1,
+      "low_price": 26807.4,
+      "volume": 71.35660712,
+      "start_time": 1697094000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26874.3,
+      "close_price": 26868.0,
+      "high_price": 26917.7,
+      "low_price": 26836.5,
+      "volume": 47.65635377,
+      "start_time": 1697090400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26820.5,
+      "close_price": 26874.3,
+      "high_price": 26874.3,
+      "low_price": 26784.7,
+      "volume": 51.54066777,
+      "start_time": 1697086800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26844.8,
+      "close_price": 26820.5,
+      "high_price": 26850.1,
+      "low_price": 26818.6,
+      "volume": 27.26586123,
+      "start_time": 1697083200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26904.1,
+      "close_price": 26844.8,
+      "high_price": 26916.6,
+      "low_price": 26828.4,
+      "volume": 27.81325711,
+      "start_time": 1697079600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26776.1,
+      "close_price": 26904.1,
+      "high_price": 26941.7,
+      "low_price": 26756.2,
+      "volume": 65.78749223,
+      "start_time": 1697076000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26802.3,
+      "close_price": 26775.9,
+      "high_price": 26807.3,
+      "low_price": 26736.8,
+      "volume": 51.2844824,
+      "start_time": 1697072400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26878.7,
+      "close_price": 26802.3,
+      "high_price": 26887.2,
+      "low_price": 26796.5,
+      "volume": 91.23080339,
+      "start_time": 1697068800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26785.1,
+      "close_price": 26878.6,
+      "high_price": 26883.8,
+      "low_price": 26758.1,
+      "volume": 66.67983619,
+      "start_time": 1697065200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26729.8,
+      "close_price": 26785.1,
+      "high_price": 26801.4,
+      "low_price": 26716.8,
+      "volume": 47.33215103,
+      "start_time": 1697061600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26725.0,
+      "close_price": 26729.8,
+      "high_price": 26764.2,
+      "low_price": 26678.2,
+      "volume": 41.63463198,
+      "start_time": 1697058000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26763.9,
+      "close_price": 26727.6,
+      "high_price": 26779.6,
+      "low_price": 26694.4,
+      "volume": 58.5608276,
+      "start_time": 1697054400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26689.9,
+      "close_price": 26763.9,
+      "high_price": 26793.8,
+      "low_price": 26676.1,
+      "volume": 119.85071216,
+      "start_time": 1697050800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26633.4,
+      "close_price": 26689.8,
+      "high_price": 26711.3,
+      "low_price": 26587.5,
+      "volume": 151.59344099,
+      "start_time": 1697047200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26681.3,
+      "close_price": 26633.3,
+      "high_price": 26716.1,
+      "low_price": 26538.4,
+      "volume": 391.10499727,
+      "start_time": 1697043600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 26781.6,
+      "close_price": 26681.4,
+      "high_price": 26791.3,
+      "low_price": 26632.0,
+      "volume": 247.13057423,
+      "start_time": 1697040000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27089.9,
+      "close_price": 26786.5,
+      "high_price": 27099.0,
+      "low_price": 26739.5,
+      "volume": 454.8282467,
+      "start_time": 1697036400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27142.9,
+      "close_price": 27089.9,
+      "high_price": 27163.0,
+      "low_price": 27035.0,
+      "volume": 123.1328023,
+      "start_time": 1697032800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27167.4,
+      "close_price": 27143.0,
+      "high_price": 27180.7,
+      "low_price": 27074.1,
+      "volume": 68.94644234,
+      "start_time": 1697029200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27193.5,
+      "close_price": 27167.4,
+      "high_price": 27259.2,
+      "low_price": 27044.4,
+      "volume": 145.36925642,
+      "start_time": 1697025600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27275.5,
+      "close_price": 27193.4,
+      "high_price": 27293.8,
+      "low_price": 27176.1,
+      "volume": 84.88843679,
+      "start_time": 1697022000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27280.0,
+      "close_price": 27275.6,
+      "high_price": 27328.9,
+      "low_price": 27220.7,
+      "volume": 114.07412013,
+      "start_time": 1697018400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27107.8,
+      "close_price": 27280.0,
+      "high_price": 27287.6,
+      "low_price": 27092.0,
+      "volume": 159.68649069,
+      "start_time": 1697014800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27022.5,
+      "close_price": 27107.7,
+      "high_price": 27113.1,
+      "low_price": 27017.0,
+      "volume": 75.01190075,
+      "start_time": 1697011200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27066.9,
+      "close_price": 27022.7,
+      "high_price": 27095.7,
+      "low_price": 27020.4,
+      "volume": 53.03801761,
+      "start_time": 1697007600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27112.3,
+      "close_price": 27066.9,
+      "high_price": 27121.7,
+      "low_price": 27062.2,
+      "volume": 46.92640213,
+      "start_time": 1697004000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27123.2,
+      "close_price": 27112.3,
+      "high_price": 27139.3,
+      "low_price": 27059.2,
+      "volume": 29.21798809,
+      "start_time": 1697000400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27012.3,
+      "close_price": 27123.1,
+      "high_price": 27125.0,
+      "low_price": 26965.9,
+      "volume": 74.09704292,
+      "start_time": 1696996800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27119.3,
+      "close_price": 27012.3,
+      "high_price": 27154.1,
+      "low_price": 27004.5,
+      "volume": 85.24254269,
+      "start_time": 1696993200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27436.4,
+      "close_price": 27119.1,
+      "high_price": 27436.9,
+      "low_price": 27038.0,
+      "volume": 312.17265138,
+      "start_time": 1696989600,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27463.5,
+      "close_price": 27436.4,
+      "high_price": 27473.7,
+      "low_price": 27422.8,
+      "volume": 16.43764927,
+      "start_time": 1696986000,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27387.0,
+      "close_price": 27463.4,
+      "high_price": 27470.6,
+      "low_price": 27386.9,
+      "volume": 35.79947209,
+      "start_time": 1696982400,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27445.6,
+      "close_price": 27387.0,
+      "high_price": 27455.3,
+      "low_price": 27384.9,
+      "volume": 18.6225853,
+      "start_time": 1696978800,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    },
+    {
+      "open_price": 27426.2,
+      "close_price": 27445.6,
+      "high_price": 27470.9,
+      "low_price": 27426.1,
+      "volume": 32.39673106,
+      "start_time": 1696975200,
+      "symbol": "BTC-USDT",
+      "time_range": "1hour"
+    }
+  ]
+}
