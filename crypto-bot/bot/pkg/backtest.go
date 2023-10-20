@@ -4,6 +4,7 @@ import (
 	"crypto-bot/bot/models"
 	"crypto-bot/bot/pkg/config"
 	"errors"
+	"fmt"
 )
 
 type BackTester struct {
@@ -27,16 +28,17 @@ func (b *BackTester) BackTestRSIStrategy(tech *Techinical, period int) (map[mode
 	trades := make(map[models.Candle]*models.Trade)
 	rsi := tech.CalculateRSI(period)
 	inPosition := false
-	for i := period; i < len(b.Candles); i++ {
+	for i := 0; i < len(b.Candles); i++ {
+		fmt.Printf("i:%d, rsi:%f \n", i, rsi[i])
 		candle := b.Candles[i]
 		// Buy condition: RSI crosses below oversold threshold
-		if rsi[i] < b.Config.HighRSI && !inPosition {
+		if rsi[i] < b.Config.LowRSI && !inPosition {
 			trade := NewTrade(candle.ClosePrice, candle.Symbol)
 			trades[candle] = trade
 			inPosition = true
 		}
 		// Sell condition: RSI crosses above overbought threshold
-		if rsi[i] > b.Config.LowRSI && inPosition {
+		if rsi[i] > b.Config.HighRSI && inPosition {
 			trades[candle].SellPrice = candle.ClosePrice
 			inPosition = false
 		}
