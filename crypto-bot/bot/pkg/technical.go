@@ -8,10 +8,10 @@ import (
 )
 
 type Techinical struct {
-	Candles []*models.Candle
+	Candles []models.Candle
 }
 
-func NewTechnical(candles []*models.Candle) *Techinical {
+func NewTechnical(candles []models.Candle) *Techinical {
 	sort.Slice(candles, func(i, j int) bool {
 		return candles[j].StartTime > candles[i].StartTime
 	})

@@ -7,24 +7,24 @@ import (
 )
 
 type BackTester struct {
-	Candles []*models.Candle
+	Candles []models.Candle
 	Config  *config.Config
 }
 
-func NewBackTester(candles []*models.Candle, config *config.Config) *BackTester {
+func NewBackTester(candles []models.Candle, config *config.Config) *BackTester {
 	return &BackTester{
 		Candles: candles,
 		Config:  config,
 	}
 }
 
-func (b *BackTester) BackTestRSIStrategy(tech *Techinical, period int) (map[*models.Candle]*models.Trade, error) {
+func (b *BackTester) BackTestRSIStrategy(tech *Techinical, period int) (map[models.Candle]*models.Trade, error) {
 	if len(b.Candles) < 20 {
 		return nil, errors.New("data set too small")
 	}
 	tech.Candles = b.Candles
 
-	trades := make(map[*models.Candle]*models.Trade)
+	trades := make(map[models.Candle]*models.Trade)
 	rsi := tech.CalculateRSI(period)
 	inPosition := false
 	for i := period; i < len(b.Candles); i++ {

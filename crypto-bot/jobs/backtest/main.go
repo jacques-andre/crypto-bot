@@ -1,8 +1,49 @@
 package main
 
-import "fmt"
+import (
+	"crypto-bot/bot/models"
+	bot "crypto-bot/bot/pkg"
+	"crypto-bot/bot/pkg/config"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+)
 
 func main() {
+	config.LoadEnv()
 	fmt.Println("running backtest....")
-	// backTest := bot.NewBackTester()
+	cfg := config.DefaultOptions()
+
+	candles, err := LoadCandles("./data/candles.json")
+	if err != nil {
+		fmt.Printf("unable to load candles %s \n", err)
+	}
+	fmt.Printf("loaded %d candles \n", len(candles))
+
+	technical := bot.NewTechnical(candles)
+	backtest := bot.NewBackTester(candles, cfg)
+	tradeMap, err := backtest.BackTestRSIStrategy(technical, cfg.RSIPeriod)
+	if err != nil {
+		fmt.Printf("unable to backtest rsi %s \n", err)
+	}
+	fmt.Printf("trademap len %d \n", len(tradeMap))
+}
+
+func LoadCandles(path string) ([]models.Candle, error) {
+	// Read the JSON data from the file
+	jsonData, err := ioutil.ReadFile(path)
+	if err != nil {
+		fmt.Println("Error reading JSON file:", err)
+		return nil, err
+	}
+
+	type Data struct {
+		Data []models.Candle
+	}
+	var data Data
+	if err := json.Unmarshal(jsonData, &data); err != nil {
+		fmt.Println("Error:", err)
+		return nil, err
+	}
+	return data.Data, nil
 }

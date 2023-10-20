@@ -22,10 +22,10 @@ func ByteArrayToFloat64(bytes []byte) float64 {
 	return floatValue
 }
 
-func MapValuesToSlice(mapValue map[int]models.Candle) []*models.Candle {
-	candles := make([]*models.Candle, 0)
+func MapValuesToSlice(mapValue map[int]models.Candle) []models.Candle {
+	candles := make([]models.Candle, 0)
 	for _, c := range mapValue {
-		candles = append(candles, &c)
+		candles = append(candles, c)
 	}
 	return candles
 }
