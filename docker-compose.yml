@@ -7,6 +7,12 @@ services:
       context: ./crypto-bot
       dockerfile: jobs/websocketclient/Dockerfile
     image: crypto-bot:latest
+  crypto-bot-backtest:
+    container_name: crypto-bot-backtesting
+    build:
+      context: ./crypto-bot
+      dockerfile: jobs/websocketclient/Dockerfile
+    image: crypto-bot:latest
   postgres:
     image: postgres:latest
     container_name: postgres
