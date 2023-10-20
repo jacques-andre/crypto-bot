@@ -1,7 +1,7 @@
 package internal
 
 import (
-	"cryptobot/models"
+	"crypto-bot/bot/models"
 
 	"github.com/google/uuid"
 )

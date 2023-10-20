@@ -1,10 +1,10 @@
 package main
 
 import (
-	"cryptobot/models"
-	bot "cryptobot/pkg"
-	"cryptobot/pkg/config"
-	"cryptobot/utils"
+	"crypto-bot/bot/models"
+	bot "crypto-bot/bot/pkg"
+	"crypto-bot/bot/pkg/config"
+	"crypto-bot/bot/utils"
 	"fmt"
 	"net/http"
 	"time"

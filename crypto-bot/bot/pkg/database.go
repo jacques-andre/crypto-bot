@@ -2,8 +2,8 @@ package internal
 
 import (
 	"context"
-	"cryptobot/models"
-	"cryptobot/pkg/config"
+	"crypto-bot/bot/models"
+	"crypto-bot/bot/pkg/config"
 	"fmt"
 
 	"github.com/jackc/pgx/v5"

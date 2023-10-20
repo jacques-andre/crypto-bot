@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"cryptobot/models"
+	"crypto-bot/bot/models"
 	"strconv"
 )
 
