@@ -1,0 +1,5 @@
+DB_USERNAME=""
+DB_PASSWORD=""
+DB_HOST=""
+DB_NAME=""
+CANDLE_TIME_RANGE="1hour" // https://docs.kucoin.com/#klines

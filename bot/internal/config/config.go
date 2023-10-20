@@ -18,6 +18,7 @@ type Config struct {
 	WarumupCandleLimit       int
 	PongWait                 int
 	DatabaseConnectionString string
+	CandleTimeRange          string
 }
 
 func LoadEnv() {
@@ -100,6 +101,12 @@ func SetDatabaseConnectionString() func(*Config) {
 	}
 }
 
+func SetCandleTimeRange() func(*Config) {
+	return func(s *Config) {
+		s.CandleTimeRange = GetEnv("CANDLE_TIME_RANGE")
+	}
+}
+
 func DefaultOptions() *Config {
 	config := &Config{}
 	ApplyOptions(config,
@@ -111,6 +118,7 @@ func DefaultOptions() *Config {
 		SetWarmupCandleLimit(20),
 		SetPongWait(60),
 		SetDatabaseConnectionString(),
+		SetCandleTimeRange(),
 	)
 	return config
 }

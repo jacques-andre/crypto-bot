@@ -10,3 +10,11 @@ type Candle struct {
 	Symbol     string
 	TimeRange  string
 }
+
+type Trade struct {
+	TradeID   string
+	BuyPrice  float64
+	SellPrice float64
+	Symbol    string
+	Type      string
+}

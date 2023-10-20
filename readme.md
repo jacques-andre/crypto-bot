@@ -12,6 +12,10 @@
 - Redis ? 
 - Go
 
+### Ichimoku Cloud:
+- Only take trades if above or outside the cloud.
+
 ### Resources:
 
 - John J. Murphy Technical Analysis Of The Financial Markets
+
