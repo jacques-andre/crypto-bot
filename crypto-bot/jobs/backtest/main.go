@@ -26,6 +26,9 @@ func main() {
 		fmt.Printf("unable to backtest rsi %s \n", err)
 	}
 	fmt.Printf("trademap len %d \n", len(tradeMap))
+	for k, v := range tradeMap {
+		fmt.Printf("k: %+v, v: %+v \n", k, v)
+	}
 }
 
 func LoadCandles(path string) ([]models.Candle, error) {
