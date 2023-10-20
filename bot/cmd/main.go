@@ -30,7 +30,7 @@ func main() {
 	// This goroutine continuously attempts to establish a WebSocket connection to fetch data
 	go func() {
 		for {
-			err := service.HandleWebSocketConnection(websocketCandleChannel, "1min")
+			err := service.HandleWebSocketConnection(websocketCandleChannel, config.CandleTimeRange)
 			if err != nil {
 				fmt.Printf("error connecting to websocket %s \n", err)
 			}
