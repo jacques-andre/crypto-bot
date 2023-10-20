@@ -31,8 +31,8 @@ func main() {
 
 func GetProfitOnTrades(trades map[models.Candle]*models.Trade) {
 	for candle, trade := range trades {
-		profit := trade.BuyPrice - trade.SellPrice
-		percentDiff := ((trade.BuyPrice - trade.SellPrice) / trade.BuyPrice) * 100
+		profit := trade.SellPrice - trade.BuyPrice
+		percentDiff := ((trade.SellPrice - trade.BuyPrice) / trade.BuyPrice) * 100
 		fmt.Printf("buy-sell: %f \n", profit)
 		fmt.Printf("percent diff: %f \n", percentDiff)
 		fmt.Printf("Bought at: %+v trade: %+v \n", candle, trade)
